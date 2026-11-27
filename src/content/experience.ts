@@ -4,6 +4,8 @@ export interface ExperienceProject {
 }
 
 export interface Experience {
+  /** Stable key, used by the CV selection in cv.ts. */
+  id: string;
   company: string;
   location: string;
   role: string;
@@ -16,6 +18,7 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
+    id: "volvo-data-scientist",
     company: "Volvo Group",
     location: "Gothenburg, Sweden",
     role: "Data Scientist",
@@ -46,6 +49,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    id: "volvo-summer-intern",
     company: "Volvo Group",
     location: "Gothenburg, Sweden",
     role: "Summer Intern",
@@ -57,6 +61,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    id: "volvo-master-thesis",
     company: "Volvo Group",
     location: "Gothenburg, Sweden",
     role: "Master Thesis Worker",
@@ -71,6 +76,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    id: "chalmers-ta-avs",
     company: "Chalmers University of Technology",
     location: "Gothenburg, Sweden",
     role: "Teaching Assistant — Autonomous Vehicular Systems",
@@ -82,6 +88,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    id: "chalmers-project-intern",
     company: "Chalmers University of Technology",
     location: "Gothenburg, Sweden",
     role: "Project Intern — AI/Robotics Lab",
@@ -94,6 +101,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    id: "chalmers-ta-robotics",
     company: "Chalmers University of Technology",
     location: "Gothenburg, Sweden",
     role: "Teaching Assistant — Robotics",
@@ -107,6 +115,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    id: "jetbrain-robotics",
     company: "Jetbrain Robotics",
     location: "Gurugram, India",
     role: "Robotics Software Engineer",
@@ -121,6 +130,7 @@ export const experiences: Experience[] = [
     ],
   },
   {
+    id: "greynodes",
     company: "GreyNodes",
     location: "India",
     role: "Data Scientist — Freelance",
