@@ -163,11 +163,6 @@ export function Cv({ fontClassName }: { fontClassName?: string }) {
         </h2>
 
         <div className="rounded-xl border border-cyber-border bg-[#050f1f]/80 p-6 sm:p-8">
-          <p className="font-mono text-xs tracking-[3px] uppercase text-cyber-muted mb-3">One page · PDF</p>
-          <p className="text-heading text-lg font-semibold mb-2">My experience, projects and skills on a single page.</p>
-          <p className="text-foreground mb-6">
-            Generated from the same content as this site, so it&apos;s always up to date. View it here or download the PDF.
-          </p>
           <div className="flex flex-col min-[420px]:flex-row gap-3">
             <button ref={viewRef} type="button" data-cv-view onClick={() => setOpen(true)} className={primaryBtn}>
               <EyeIcon />

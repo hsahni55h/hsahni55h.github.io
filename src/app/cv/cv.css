@@ -160,7 +160,18 @@
   html,
   body {
     background: #fff !important;
+    background-image: none !important;
     overflow: visible !important;
+  }
+
+  /* Site-wide scanline/pattern overlays must not reach the paper. */
+  html::before,
+  html::after,
+  body::before,
+  body::after {
+    display: none !important;
+    content: none !important;
+    background: none !important;
   }
 
   body:has(.cv-modal) > *:not(.cv-modal) {
