@@ -36,10 +36,8 @@ interface CvProjectSelection {
 }
 
 export const cvConfig = {
-  /** File name of the generated PDF (served from the site root). */
-  pdfFileName: "Himanshu_Sahni_CV.pdf",
-  /** Optional, empty by default so it is not published. */
-  phone: "",
+  /** Shown in the CV contact line (rendered client-side only, and in the PDF). Leave empty to hide. */
+  phone: "+46 76 553 12 14",
   showGithub: false,
   // TODO confirm: written from about.ts and experience.ts; replace with your own wording.
   summary:

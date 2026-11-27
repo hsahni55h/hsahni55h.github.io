@@ -160,35 +160,32 @@
   html,
   body {
     background: #fff !important;
+    overflow: visible !important;
   }
 
-  body > *:not(#main-content) {
+  body:has(.cv-modal) > *:not(.cv-modal) {
     display: none !important;
   }
 
-  #main-content {
-    margin: 0 !important;
-    padding: 0 !important;
-    min-height: 0 !important;
+  .cv-modal {
+    position: static !important;
+    overflow: visible !important;
+    background: #fff !important;
+    backdrop-filter: none !important;
   }
 
-  #main-content > div,
+  .cv-modal-bar {
+    display: none !important;
+  }
+
+  .cv-modal-body {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
   .cv-scale {
     transform: none !important;
-    opacity: 1 !important;
     visibility: visible !important;
-  }
-
-  .cv-route {
-    padding: 0 !important;
-  }
-
-  .cv-route > div {
-    max-width: none !important;
-  }
-
-  .cv-toolbar {
-    display: none !important;
   }
 
   .cv-frame {

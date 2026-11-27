@@ -93,7 +93,10 @@ try {
   await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
   await page.setViewport({ width: 1280, height: 1000 });
   await page.goto(url, { waitUntil: "networkidle0", timeout: 60_000 });
-  await page.waitForSelector(".cv-paper");
+  // The paper is rendered client-side only after "View CV" is clicked.
+  await page.waitForSelector("[data-cv-view]");
+  await page.click("[data-cv-view]");
+  await page.waitForSelector(".cv-paper", { timeout: 30_000 });
   await page.evaluate(() => document.fonts.ready);
   await page.emulateMediaType("print");
 
