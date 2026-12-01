@@ -1,5 +1,5 @@
-// Home page "My journey" milestones, oldest first.
-// Every line is drawn from src/content/{education,experience,about}.ts; edit freely.
+// About page "My journey" milestones, oldest first.
+// Every line is drawn from src/content/{education,experience}.ts; edit freely.
 
 export type JourneyKind = "education" | "work";
 
@@ -8,8 +8,7 @@ export interface JourneyMilestone {
   kind: JourneyKind;
   title: string;
   org: string;
-  /** A few words: just what it was, no outcomes. */
-  blurb: string;
+  /** Deep link to the matching Experience/Education entry. */
   href: string;
   /** Marks the current role; its node keeps pulsing. */
   current?: boolean;
@@ -21,56 +20,49 @@ export const journey: JourneyMilestone[] = [
     kind: "education",
     title: "Bachelor of Engineering",
     org: "R.V. College of Engineering · Mechanical",
-    blurb: "Mechanical engineering foundations.",
-    href: "/education",
+    href: "/education#bachelor",
   },
   {
     year: "2020",
     kind: "work",
     title: "Robotics Software Engineer",
     org: "Jetbrain Robotics",
-    blurb: "SLAM and motion planning for mobile robots.",
-    href: "/experience",
+    href: "/experience#jetbrain-robotics",
   },
   {
     year: "2021",
     kind: "work",
     title: "Freelance Data Scientist",
     org: "GreyNodes",
-    blurb: "A/B testing and demand forecasting.",
-    href: "/experience",
+    href: "/experience#greynodes",
   },
   {
     year: "2022",
     kind: "education",
     title: "Master of Science",
     org: "Chalmers · Complex Adaptive Systems",
-    blurb: "Machine learning, AI and robotics.",
-    href: "/education",
+    href: "/education#msc",
   },
   {
     year: "Jan 2024",
     kind: "work",
     title: "Master Thesis",
     org: "Volvo Group",
-    blurb: "GenAI tool for analysing vehicle log data.",
-    href: "/experience",
+    href: "/experience#volvo-master-thesis",
   },
   {
     year: "Jun 2024",
     kind: "work",
     title: "Summer Intern",
     org: "Volvo Group",
-    blurb: "Driver-behaviour insights from truck telemetry.",
-    href: "/experience",
+    href: "/experience#volvo-summer-intern",
   },
   {
     year: "Sep 2024",
     kind: "work",
     title: "Data Scientist",
     org: "Volvo Group",
-    blurb: "Enterprise ML and GenAI systems.",
-    href: "/experience",
+    href: "/experience#volvo-data-scientist",
     current: true,
   },
 ];

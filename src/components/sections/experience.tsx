@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { experiences, type Experience as ExperienceItem } from "@/content";
 import { NeuronNode } from "@/components/neuron-node";
@@ -48,7 +48,7 @@ function TimelineItem({
     (exp.projects?.reduce((n, p) => n + p.bullets.length, 0) ?? 0);
 
   return (
-    <li ref={ref} className="relative pl-10 sm:pl-14">
+    <li ref={ref} id={exp.id} className="relative pl-10 sm:pl-14 scroll-mt-24">
       <NeuronNode
         active={active}
         current={current}
@@ -146,6 +146,27 @@ export function Experience() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<Set<number>>(() => new Set());
   const allOpen = open.size === experiences.length;
+
+  // Deep links from the journey (e.g. /experience#volvo-master-thesis) open and reveal that role.
+  useEffect(() => {
+    let settle: ReturnType<typeof setTimeout> | undefined;
+    const openFromHash = () => {
+      const i = experiences.findIndex((e) => `#${e.id}` === window.location.hash);
+      if (i < 0) return;
+      setOpen((prev) => new Set(prev).add(i));
+      // Re-scroll once the page-enter animation and the expanded panel have settled.
+      const reveal = () => document.getElementById(experiences[i].id)?.scrollIntoView({ block: "start" });
+      requestAnimationFrame(reveal);
+      settle = setTimeout(reveal, 450);
+    };
+    const t = setTimeout(openFromHash, 0);
+    window.addEventListener("hashchange", openFromHash);
+    return () => {
+      clearTimeout(t);
+      clearTimeout(settle);
+      window.removeEventListener("hashchange", openFromHash);
+    };
+  }, []);
 
   const toggle = (i: number) =>
     setOpen((prev) => {

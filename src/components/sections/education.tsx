@@ -24,12 +24,13 @@ export function Education() {
         <div className="space-y-6">
           {education.map((edu, i) => (
             <motion.div
-              key={i}
+              key={edu.id}
+              id={edu.id}
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="group rounded-xl border border-cyber-border p-6 hover:border-cyber-cyan/40 transition-all duration-300 bg-[#050f1f]/80 hover:translate-y-[-4px]"
+              className="scroll-mt-24 group rounded-xl border border-cyber-border p-6 hover:border-cyber-cyan/40 transition-all duration-300 bg-[#050f1f]/80 hover:translate-y-[-4px]"
             >
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div>

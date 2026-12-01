@@ -1,4 +1,6 @@
 export interface Education {
+  /** Anchor id, e.g. /education#msc. */
+  id: string;
   institution: string;
   degree: string;
   field: string;
@@ -11,6 +13,7 @@ export interface Education {
 
 export const education: Education[] = [
   {
+    id: "msc",
     institution: "Chalmers University of Technology",
     degree: "Master of Science",
     field: "Complex Adaptive Systems",
@@ -32,6 +35,7 @@ export const education: Education[] = [
     ],
   },
   {
+    id: "bachelor",
     institution: "R.V. College of Engineering, Bangalore",
     degree: "Bachelor of Engineering",
     field: "Mechanical Engineering",
