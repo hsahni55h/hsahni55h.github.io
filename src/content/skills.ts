@@ -80,17 +80,20 @@ export const skills: SkillCategory[] = [
       "Designing scalable data and feature pipelines on lakehouse platforms and the cloud.",
     groups: [
       {
-        label: "Platforms",
+        label: "Data platforms & processing",
         items: [
           "Azure Databricks",
           "Unity Catalog",
           "Delta Lake",
           "Databricks SQL",
+          "PySpark",
+          "ETL/ELT pipelines",
+          "PostgreSQL",
+          "Microsoft SQL Server",
         ],
       },
-      { label: "Processing", items: ["PySpark", "ETL/ELT pipelines"] },
       {
-        label: "Cloud",
+        label: "Cloud services",
         items: [
           "Azure Data Factory",
           "Azure Service Bus",
@@ -99,7 +102,6 @@ export const skills: SkillCategory[] = [
           "AWS",
         ],
       },
-      { label: "Databases", items: ["PostgreSQL", "Microsoft SQL Server"] },
     ],
   },
   {
