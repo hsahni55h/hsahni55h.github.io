@@ -90,7 +90,6 @@ export const cvConfig = {
       items: [
         "MLflow",
         "Docker",
-        "Kubernetes",
         "Terraform",
         "Azure DevOps",
         "GitHub Actions",

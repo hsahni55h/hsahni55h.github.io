@@ -25,15 +25,11 @@ export const skills: SkillCategory[] = [
         items: ["LangChain", "LangGraph", "AutoGen", "MCP"],
       },
       {
-        label: "Models",
-        items: ["OpenAI", "Azure OpenAI", "Gemini", "Claude", "Hugging Face"],
-      },
-      {
         label: "Techniques",
         items: [
           "RAG",
           "Embeddings",
-          "Vector search",
+          "Vector & hybrid search (Azure AI Search)",
           "Multi-agent systems",
           "Prompt engineering",
           "Fine-tuning",
@@ -118,7 +114,6 @@ export const skills: SkillCategory[] = [
         items: [
           "MLflow",
           "Docker",
-          "Kubernetes",
           "Terraform",
           "Azure DevOps",
           "GitHub Actions",
