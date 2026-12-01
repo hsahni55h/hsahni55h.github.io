@@ -22,14 +22,14 @@ export function About() {
           <span className="flex-1 h-px bg-gradient-to-r from-cyber-border to-transparent" />
         </motion.h2>
 
-        <div className="grid md:grid-cols-[300px_1fr] gap-12 items-start">
+        <div className="grid xl:grid-cols-[300px_1fr] gap-12 items-start">
           {/* Profile image */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="relative group mx-auto md:mx-0"
+            className="relative group mx-auto xl:mx-0"
           >
             <div className="w-60 h-60 md:w-72 md:h-72 rounded-full overflow-hidden border border-cyber-border group-hover:border-cyber-cyan transition-colors duration-300">
               <Image
@@ -54,7 +54,7 @@ export function About() {
             {about.bio.map((paragraph, i) => (
               <p
                 key={i}
-                className="text-foreground/90 leading-relaxed"
+                className="text-foreground/90 leading-relaxed sm:text-justify hyphens-auto"
               >
                 {paragraph}
               </p>
