@@ -67,7 +67,7 @@ export const cvConfig = {
     { id: "chalmers-ta-avs", bullets: [] },
     { id: "chalmers-project-intern", bullets: [] },
     { id: "chalmers-ta-robotics", bullets: [1] },
-    { id: "jetbrain-robotics", bullets: [0, 2] },
+    { id: "jetbrain-robotics", bullets: [0, 1] },
   ] as CvExperienceSelection[],
   projects: [
     { id: "mcp-toolkit", bullets: [0] },

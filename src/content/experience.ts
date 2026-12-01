@@ -130,8 +130,8 @@ export const experiences: Experience[] = [
     summary: "Built SLAM and motion planning for autonomous mobile robots and ported the navigation stack to ROS2.",
     bullets: [
       "Implemented SLAM and online motion planning algorithms (TEB, DWA) for autonomous mobile robots, interfacing with sonars, LiDAR, IMU, and wheel encoders.",
-      "Designed and tested algorithms in simulation on AWS RoboMaker, then deployed them to the real robots.",
       "Ported navigation stack to ROS2, integrating SLAM Toolbox and NAV2; built automation solutions with Docker and shell scripts.",
+      "Designed and tested algorithms in simulation on AWS RoboMaker, then deployed them to the real robots.",
       "Created URDF packages with camera, LiDAR, and IMU plugins for high-fidelity simulation in Gazebo.",
     ],
   },
