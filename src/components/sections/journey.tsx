@@ -89,7 +89,7 @@ export function Journey() {
   const trackRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section id="journey" aria-labelledby="journey-heading" className="px-4 sm:px-6 py-16 md:py-24">
+    <section id="journey" aria-labelledby="journey-heading" className="px-4 sm:px-6 py-16 md:py-24 overflow-x-clip">
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}

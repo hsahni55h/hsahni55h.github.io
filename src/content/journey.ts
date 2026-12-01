@@ -30,13 +30,6 @@ export const journey: JourneyMilestone[] = [
     href: "/experience#jetbrain-robotics",
   },
   {
-    year: "2021",
-    kind: "work",
-    title: "Freelance Data Scientist",
-    org: "GreyNodes",
-    href: "/experience#greynodes",
-  },
-  {
     year: "2022",
     kind: "education",
     title: "Master of Science",

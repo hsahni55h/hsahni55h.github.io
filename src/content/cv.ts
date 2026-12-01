@@ -58,7 +58,7 @@ export const cvConfig = {
     {
       id: "volvo-data-scientist",
       projects: [
-        { index: 0, description: true, bullets: [0] },
+        { index: 0, description: true, bullets: [0, 1] },
         { index: 1, bullets: [0] },
       ],
     },
@@ -68,7 +68,6 @@ export const cvConfig = {
     { id: "chalmers-project-intern", bullets: [] },
     { id: "chalmers-ta-robotics", bullets: [1] },
     { id: "jetbrain-robotics", bullets: [0, 2] },
-    { id: "greynodes" },
   ] as CvExperienceSelection[],
   projects: [
     { id: "mcp-toolkit", bullets: [0] },
