@@ -48,11 +48,68 @@ export const cvConfig = {
    */
   skills: [
     { id: "languages" },
-    { id: "genai", label: "GenAI & Agents", items: ["LangChain", "LangGraph", "AutoGen", "MCP", "RAG", "Prompt engineering", "LLM evaluation"] },
-    { id: "ml", label: "ML & Data Science", items: ["PyTorch", "TensorFlow", "Scikit-learn", "XGBoost", "statsmodels", "Nixtla", "MLflow"] },
-    { id: "data", label: "Data & Cloud", items: ["Azure Databricks", "Unity Catalog", "PySpark", "Azure Functions", "Azure Service Bus", "AWS"] },
-    { id: "devops", items: ["Docker", "Kubernetes", "Terraform", "Azure DevOps", "GitHub Actions", "FastAPI", "pytest", "React"] },
-    { id: "robotics", label: "Robotics", items: ["ROS/ROS2", "SLAM", "Gazebo", "Motion planning", "Autonomous navigation", "Sensor fusion"] },
+    {
+      id: "genai",
+      label: "GenAI & Agents",
+      items: [
+        "LangChain",
+        "LangGraph",
+        "AutoGen",
+        "MCP",
+        "RAG",
+        "Prompt engineering",
+        "LLM evaluation",
+      ],
+    },
+    {
+      id: "ml",
+      label: "ML & Data Science",
+      items: [
+        "PyTorch",
+        "TensorFlow",
+        "Scikit-learn",
+        "XGBoost",
+        "statsmodels",
+        "Nixtla",
+      ],
+    },
+    {
+      id: "data",
+      label: "Data & Cloud",
+      items: [
+        "Azure Databricks",
+        "Unity Catalog",
+        "PySpark",
+        "Azure Functions",
+        "Azure Service Bus",
+        "AWS",
+      ],
+    },
+    {
+      id: "devops",
+      items: [
+        "MLflow",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "Azure DevOps",
+        "GitHub Actions",
+        "FastAPI",
+        "pytest",
+      ],
+    },
+    {
+      id: "robotics",
+      label: "Robotics",
+      items: [
+        "ROS/ROS2",
+        "SLAM",
+        "Gazebo",
+        "Motion planning",
+        "Autonomous navigation",
+        "Sensor fusion",
+      ],
+    },
   ] as CvSkillSelection[],
   experience: [
     {
@@ -74,12 +131,17 @@ export const cvConfig = {
     { id: "robot-scheduling", bullets: [0] },
   ] as CvProjectSelection[],
   /** Institutions from education.ts, in this order. */
-  education: ["Chalmers University of Technology", "R.V. College of Engineering, Bangalore"],
+  education: [
+    "Chalmers University of Technology",
+    "R.V. College of Engineering, Bangalore",
+  ],
 };
 
 function pick<T>(items: T[] | undefined, indices?: number[]): T[] {
   if (!items) return [];
-  return indices ? indices.flatMap((i) => (items[i] === undefined ? [] : [items[i]])) : items;
+  return indices
+    ? indices.flatMap((i) => (items[i] === undefined ? [] : [items[i]]))
+    : items;
 }
 
 const MONTHS: Record<string, string> = {
@@ -122,7 +184,12 @@ export function getCv() {
       const proj = e.projects?.[p.index];
       if (!proj) return [];
       const lead = p.description && proj.description ? [proj.description] : [];
-      return [{ title: proj.title, bullets: [...lead, ...pick(proj.bullets, p.bullets)] }];
+      return [
+        {
+          title: proj.title,
+          bullets: [...lead, ...pick(proj.bullets, p.bullets)],
+        },
+      ];
     });
     return [
       {
@@ -138,7 +205,15 @@ export function getCv() {
 
   const projectEntries: CvEntry[] = cvConfig.projects.flatMap((sel) => {
     const p = projects.find((x) => x.id === sel.id);
-    return p ? [{ title: p.title, period: shortPeriod(p.period), bullets: pick(p.bullets, sel.bullets) }] : [];
+    return p
+      ? [
+          {
+            title: p.title,
+            period: shortPeriod(p.period),
+            bullets: pick(p.bullets, sel.bullets),
+          },
+        ]
+      : [];
   });
 
   const educationEntries: CvEntry[] = cvConfig.education.flatMap((name) => {
@@ -148,7 +223,9 @@ export function getCv() {
           {
             title: ed.institution,
             role: `${ed.degree} in ${ed.field}`,
-            location: ed.institution.includes(ed.location.split(",")[0]) ? undefined : ed.location,
+            location: ed.institution.includes(ed.location.split(",")[0])
+              ? undefined
+              : ed.location,
             period: ed.period,
             bullets: [],
           },
@@ -166,11 +243,35 @@ export function getCv() {
 
   const website = "https://hsahni55h.github.io";
   const contacts = [
-    ...(cvConfig.phone ? [{ kind: "phone" as const, label: cvConfig.phone, href: `tel:${cvConfig.phone.replace(/\s/g, "")}` }] : []),
-    { kind: "email" as const, label: siteConfig.email, href: `mailto:${siteConfig.email}` },
+    ...(cvConfig.phone
+      ? [
+          {
+            kind: "phone" as const,
+            label: cvConfig.phone,
+            href: `tel:${cvConfig.phone.replace(/\s/g, "")}`,
+          },
+        ]
+      : []),
+    {
+      kind: "email" as const,
+      label: siteConfig.email,
+      href: `mailto:${siteConfig.email}`,
+    },
     { kind: "web" as const, label: hostOf(website), href: website },
-    { kind: "linkedin" as const, label: hostOf(siteConfig.linkedin), href: siteConfig.linkedin },
-    ...(cvConfig.showGithub ? [{ kind: "github" as const, label: hostOf(siteConfig.github), href: siteConfig.github }] : []),
+    {
+      kind: "linkedin" as const,
+      label: hostOf(siteConfig.linkedin),
+      href: siteConfig.linkedin,
+    },
+    ...(cvConfig.showGithub
+      ? [
+          {
+            kind: "github" as const,
+            label: hostOf(siteConfig.github),
+            href: siteConfig.github,
+          },
+        ]
+      : []),
   ];
 
   return {
