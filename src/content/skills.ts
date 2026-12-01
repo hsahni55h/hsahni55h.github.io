@@ -5,7 +5,8 @@ export interface SkillSubgroup {
 }
 
 export interface SkillCategory {
-  id: "data" | "genai" | "ml" | "devops" | "robotics" | "languages";
+  id:
+    "data" | "genai" | "ml" | "devops" | "software" | "robotics" | "languages";
   title: string;
   /** One factual line on how the skills are used. */
   blurb: string;
@@ -28,7 +29,6 @@ export const skills: SkillCategory[] = [
         label: "Techniques",
         items: [
           "RAG",
-          "Embeddings",
           "Vector & hybrid search (Azure AI Search)",
           "Multi-agent systems",
           "Prompt engineering",
@@ -104,10 +104,9 @@ export const skills: SkillCategory[] = [
   },
   {
     id: "devops",
-    title: "MLOps & Engineering",
+    title: "MLOps & DevOps",
     // TODO confirm: blurb written from the skill list.
-    blurb:
-      "Tracking, deploying and monitoring ML services, plus the APIs and front ends around them.",
+    blurb: "Tracking, deploying and monitoring ML models and services.",
     groups: [
       {
         label: "MLOps & CI/CD",
@@ -122,6 +121,18 @@ export const skills: SkillCategory[] = [
         ],
       },
       {
+        label: "Observability & testing",
+        items: ["OpenTelemetry", "Azure Monitor", "pytest"],
+      },
+    ],
+  },
+  {
+    id: "software",
+    title: "Software Engineering",
+    // TODO confirm: blurb written from the skill list.
+    blurb: "The APIs and front ends that put models in front of users.",
+    groups: [
+      {
         label: "APIs & backend",
         items: [
           "FastAPI",
@@ -132,11 +143,7 @@ export const skills: SkillCategory[] = [
           "SQLAlchemy",
         ],
       },
-      {
-        label: "Observability & testing",
-        items: ["OpenTelemetry", "Azure Monitor", "pytest"],
-      },
-      { label: "Frontend", items: ["React", "TypeScript", "Vite", "Next.js"] },
+      { label: "Frontend", items: ["React", "TypeScript", "Next.js"] },
     ],
   },
   {

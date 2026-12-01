@@ -93,9 +93,12 @@ export const cvConfig = {
         "Terraform",
         "Azure DevOps",
         "GitHub Actions",
-        "FastAPI",
         "pytest",
       ],
+    },
+    {
+      id: "software",
+      items: ["FastAPI", "Flask", "REST APIs", "React", "TypeScript"],
     },
     {
       id: "robotics",
