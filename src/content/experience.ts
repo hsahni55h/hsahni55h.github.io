@@ -1,5 +1,7 @@
 export interface ExperienceProject {
   title: string;
+  /** Short overview shown above the bullets. */
+  description?: string;
   bullets: string[];
 }
 
@@ -23,27 +25,29 @@ export const experiences: Experience[] = [
     location: "Gothenburg, Sweden",
     role: "Data Scientist",
     period: "September 2024 – Present",
-    // TODO confirm: summary paraphrased from the bullets below.
-    summary: "Enterprise ML and GenAI systems for Volvo Group warranty and quality, from prototype to production.",
+    // TODO confirm: summary paraphrased from the projects below.
+    summary: "Production ML and GenAI systems for warranty and product quality across Volvo Group brands.",
     projects: [
       {
-        title: "Warranty AI — Volvo Trucks",
+        title: "Warranty/Service Contracts AI — Volvo Trucks",
+        description:
+          "A claim evaluation platform combining rule-based checks, ML models and GenAI agents to support the warranty process end to end. Used by global and market warranty managers, live for Volvo Trucks and Renault Trucks, and being extended across Volvo Group.",
         bullets: [
-          "Developing a large-scale claim evaluation platform combining rules-based checks, ML models, and GenAI-powered agents to support the end-to-end warranty process. Built for Volvo Group at large, starting with Volvo Trucks, and will extend across other Volvo Group businesses, with Renault Trucks next in line.",
-          "Building scalable feature, data, and ML pipelines in Azure Databricks using PySpark, SQL, Unity Catalog, and MLflow.",
-          "Supporting model training, serving, monitoring, and continuous improvement across the ML lifecycle.",
-          "Building real-time inference using Azure Functions and Azure Service Bus.",
+          "Building feature engineering, model training and registration pipelines in Azure Databricks with PySpark, SQL, Unity Catalog and MLflow, including precomputed features for low-latency inference.",
+          "Developing resilient real-time and batch processing on Azure Functions and Service Bus, with queue-driven workflows and retries.",
+          "Owning deployments across dev, QA and prod: CI/CD, configuration-driven releases, and environment and database alignment.",
           "Connecting AI services to enterprise and on-prem claim-handling systems.",
-          "Contributing to a shared engineering monorepo with an emphasis on maintainable, well-tested code.",
+          "Setting up logging, monitoring and tracing for audit-ready data flows and faster troubleshooting in production.",
         ],
       },
       {
         title: "Defect Detection and Elimination (DDE) — Volvo Penta",
+        description:
+          "An end-to-end defect detection system combining predictive modelling with GenAI root cause analysis, to catch failures early and enable proactive action, reducing time and cost across operations. Owned the data science, GenAI and backend development through to a working MVP.",
         bullets: [
-          "Developed an end-to-end defect detection system combining predictive modeling and generative AI-powered root cause analysis to identify failures early and enable proactive interventions, reducing time and cost across operations. Took ownership of the data science, GenAI, and backend development to deliver a fully functional MVP before transitioning to the next project.",
-          "Built and deployed a Weibull analysis tool that let users configure and customize a wide range of variables within a single interface, replacing a highly manual, multi-step process; cut analysis time from 20-30 minutes to 1-2 minutes.",
-          "Continuously prototyped data science and GenAI-based solutions in response to evolving business needs, building and deploying production-ready tools from concept to user-facing applications, including APIs and frontend development.",
-          "Worked closely with business stakeholders, senior management, quality case managers, quality champions, and consultants to translate requirements into data-driven solutions, iterating on user feedback.",
+          "Built and deployed a Weibull analysis tool with a single configurable interface, replacing a manual multi-step process and cutting analysis time from 20–30 minutes to 1–2 minutes.",
+          "Prototyped data science and GenAI solutions as business needs evolved, taking tools from concept to production, including APIs and front ends.",
+          "Worked with senior management, quality case managers, quality champions and consultants to turn requirements into data-driven solutions, iterating on their feedback.",
         ],
       },
     ],

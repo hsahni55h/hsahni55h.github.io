@@ -19,7 +19,7 @@ interface CvExperienceSelection {
   id: string;
   bullets?: number[];
   /** Sub-projects (e.g. Warranty AI, DDE), by index in the role's `projects`. */
-  projects?: { index: number; bullets?: number[] }[];
+  projects?: { index: number; description?: boolean; bullets?: number[] }[];
 }
 
 interface CvSkillSelection {
@@ -58,8 +58,8 @@ export const cvConfig = {
     {
       id: "volvo-data-scientist",
       projects: [
-        { index: 0, bullets: [0, 1, 3] },
-        { index: 1, bullets: [1] },
+        { index: 0, description: true, bullets: [0] },
+        { index: 1, bullets: [0] },
       ],
     },
     { id: "volvo-summer-intern" },
@@ -121,7 +121,9 @@ export function getCv() {
     if (!e) return [];
     const groups = sel.projects?.flatMap((p) => {
       const proj = e.projects?.[p.index];
-      return proj ? [{ title: proj.title, bullets: pick(proj.bullets, p.bullets) }] : [];
+      if (!proj) return [];
+      const lead = p.description && proj.description ? [proj.description] : [];
+      return [{ title: proj.title, bullets: [...lead, ...pick(proj.bullets, p.bullets)] }];
     });
     return [
       {
