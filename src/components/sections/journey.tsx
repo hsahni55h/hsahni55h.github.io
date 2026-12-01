@@ -99,9 +99,6 @@ export function Journey() {
           transition={{ duration: 0.5 }}
           className="mb-10 md:mb-14 md:text-center"
         >
-          <p className="text-xs font-mono uppercase tracking-[4px] text-cyber-muted mb-3">
-            {`// ${journey.length} nodes · ~30 second read`}
-          </p>
           <h2
             id="journey-heading"
             className="text-3xl md:text-4xl font-bold text-heading tracking-[2px] uppercase"
@@ -109,7 +106,7 @@ export function Journey() {
             My journey
           </h2>
           <p className="mt-3 text-sm sm:text-base text-foreground/85 max-w-xl md:mx-auto">
-            From building robots to shipping enterprise AI. Scroll to fire each node.
+            From robotics to enterprise AI.
           </p>
         </motion.div>
 
