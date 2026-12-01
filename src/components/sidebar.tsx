@@ -111,11 +111,11 @@ const navItems = [
   { href: "/", label: "Home", icon: <HomeIcon /> },
   { href: "/about", label: "About", icon: <UserIcon /> },
   { href: "/experience", label: "Experience", icon: <BriefcaseIcon /> },
-  { href: "/skills", label: "Skills", icon: <ZapIcon /> },
   { href: "/projects", label: "Projects", icon: <CodeIcon /> },
+  { href: "/skills", label: "Skills", icon: <ZapIcon /> },
+  { href: "/cv", label: "CV", icon: <FileIcon /> },
   { href: "/education", label: "Education", icon: <GradCapIcon /> },
   { href: "/certifications", label: "Certifications", icon: <AwardIcon /> },
-  { href: "/cv", label: "CV", icon: <FileIcon /> },
   { href: "/contact", label: "Contact", icon: <MailIcon /> },
 ];
 
