@@ -7,10 +7,10 @@ export const siteConfig = {
   github: "https://github.com/hsahni55h",
   formspreeId: "xjybgqpv",
   taglines: [
-    "Data Scientist",
-    "GenAI & ML Engineer",
+    "Data Scientist & AI Engineer",
     "Building Enterprise AI Systems",
-    "Turning Data Into Decisions",
+    "From Machine Learning to Agentic AI",
+    "Turning Data into Decisions",
     "From Prototype to Production",
   ],
 };
