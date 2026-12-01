@@ -26,7 +26,7 @@ export const experiences: Experience[] = [
     role: "Data Scientist",
     period: "September 2024 – Present",
     // TODO confirm: summary paraphrased from the projects below.
-    summary: "Production ML and GenAI systems for warranty and product quality across Volvo Group brands.",
+    summary: "Building ML and GenAI systems that support warranty and quality decisions across Volvo Group.",
     projects: [
       {
         title: "Warranty/Service Contracts AI — Volvo Trucks",
