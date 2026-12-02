@@ -21,7 +21,13 @@ interface CvExperienceSelection {
   /** CV-only wording that replaces the selected bullets (the site keeps its own). */
   cvBullets?: string[];
   /** Sub-projects (e.g. Warranty AI, DDE), by index in the role's `projects`. */
-  projects?: { index: number; description?: boolean; bullets?: number[] }[];
+  projects?: {
+    index: number;
+    description?: boolean;
+    /** CV-only description, used instead of the project's own. */
+    cvDescription?: string;
+    bullets?: number[];
+  }[];
 }
 
 interface CvSkillSelection {
@@ -51,7 +57,7 @@ export const cvConfig = {
   headline: "AI Engineer · ML Engineer · Data Scientist",
   // TODO confirm: written from about.ts and experience.ts; replace with your own wording.
   summary:
-    "Data Scientist at Volvo Group building production ML and GenAI systems for warranty and quality decisions. Builds multi-agent and RAG solutions and runs MLOps on Azure and Databricks, with a background in robotics.",
+    "Data scientist and AI engineer building ML and GenAI systems end to end, from data and models to production. Strong in predictive modelling, multi-agent and RAG systems, and MLOps on Azure and Databricks; driven by agentic AI.",
   /**
    * Skill rows, one per category from skills.ts, in this order. `items` picks a
    * subset (names must match skills.ts); omit it to list every item.
@@ -115,16 +121,21 @@ export const cvConfig = {
     {
       id: "volvo-data-scientist",
       projects: [
-        { index: 0, description: true },
+        {
+          index: 0,
+          description: true,
+          cvDescription:
+            "A claim evaluation platform combining rules, ML models and GenAI agents across the warranty process. Used by global and market warranty managers; live for Volvo Trucks and Renault Trucks, expanding across Volvo Group.",
+        },
         { index: 1, description: true },
       ],
     },
     {
       id: "jetbrain-robotics",
       cvBullets: [
-        "Built SLAM and motion planning (TEB, DWA) for mobile robots, fusing LiDAR, IMU, sonar and wheel odometry.",
-        "Migrated the ROS navigation stack to ROS 2 (SLAM Toolbox, Nav2), automated with Docker and shell scripts.",
-        "Tested the navigation stack in AWS RoboMaker and Gazebo (custom URDF sensor models), then on real robots.",
+        "Developed SLAM and motion planning for mobile robots using sensor fusion of LiDAR, IMU, sonar and wheel odometry.",
+        "Ported the navigation stack from ROS to ROS 2 (SLAM Toolbox, Nav2), with Docker and shell-script automation.",
+        "Tested navigation in AWS RoboMaker and Gazebo with custom URDF sensor models, then deployed to real robots.",
       ],
     },
   ] as CvExperienceSelection[],
@@ -212,7 +223,9 @@ export function getCv() {
       return [
         {
           title: proj.title,
-          description: p.description ? proj.description : undefined,
+          description: p.description
+            ? (p.cvDescription ?? proj.description)
+            : undefined,
           bullets: pick(proj.bullets, p.bullets),
         },
       ];
