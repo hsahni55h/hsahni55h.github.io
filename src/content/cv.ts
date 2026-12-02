@@ -51,7 +51,7 @@ export const cvConfig = {
   headline: "AI Engineer · ML Engineer · Data Scientist",
   // TODO confirm: written from about.ts and experience.ts; replace with your own wording.
   summary:
-    "Data Scientist at Volvo Group building enterprise machine learning and generative AI systems, from prototype to production. MSc in Complex Adaptive Systems from Chalmers, with a background in robotics and autonomous navigation.",
+    "Data Scientist at Volvo Group building production ML and GenAI systems for warranty and quality decisions. Builds multi-agent and RAG solutions and runs MLOps on Azure and Databricks, with a background in robotics.",
   /**
    * Skill rows, one per category from skills.ts, in this order. `items` picks a
    * subset (names must match skills.ts); omit it to list every item.
