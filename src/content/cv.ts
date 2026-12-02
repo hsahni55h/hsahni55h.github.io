@@ -110,18 +110,6 @@ export const cvConfig = {
       id: "software",
       items: ["FastAPI", "Flask", "REST APIs", "React", "TypeScript"],
     },
-    {
-      id: "robotics",
-      label: "Robotics",
-      items: [
-        "ROS/ROS 2",
-        "SLAM",
-        "Gazebo",
-        "Motion planning",
-        "Autonomous navigation",
-        "Sensor fusion",
-      ],
-    },
   ] as CvSkillSelection[],
   experience: [
     {
@@ -134,9 +122,9 @@ export const cvConfig = {
     {
       id: "jetbrain-robotics",
       cvBullets: [
-        "Built SLAM and motion planning (TEB, DWA) for mobile robots with LiDAR, IMU, sonar and wheel encoders.",
-        "Ported the navigation stack to ROS 2 with SLAM Toolbox and Nav2, automated with Docker and shell scripts.",
-        "Tested in AWS RoboMaker and Gazebo simulation (custom URDF sensor models) before deploying to real robots.",
+        "Built SLAM and motion planning (TEB, DWA) for mobile robots, fusing LiDAR, IMU, sonar and wheel odometry.",
+        "Migrated the ROS navigation stack to ROS 2 (SLAM Toolbox, Nav2), automated with Docker and shell scripts.",
+        "Tested the navigation stack in AWS RoboMaker and Gazebo (custom URDF sensor models), then on real robots.",
       ],
     },
   ] as CvExperienceSelection[],
