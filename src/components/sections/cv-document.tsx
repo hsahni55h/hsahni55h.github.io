@@ -30,6 +30,9 @@ function Entry({ entry }: { entry: CvEntry }) {
       <div className="cv-entry-head">
         <span>
           <b>{entry.title}</b>
+          {entry.tagline && (
+            <span className="cv-tagline"> — {entry.tagline}</span>
+          )}
           {entry.role && (
             <>
               , <i>{entry.role}</i>
@@ -41,13 +44,23 @@ function Entry({ entry }: { entry: CvEntry }) {
         {entry.period ? (
           <span className="cv-date">{entry.period}</span>
         ) : (
-          entry.link && (
-            <a href={entry.link.href} className="cv-date cv-link">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                {icons.github}
-              </svg>
-              {entry.link.label}
-            </a>
+          (entry.details || entry.link) && (
+            <span className="cv-date cv-links">
+              {entry.details && (
+                <a href={entry.details} className="cv-link">
+                  Details
+                </a>
+              )}
+              {entry.details && entry.link && <span className="cv-sep">|</span>}
+              {entry.link && (
+                <a href={entry.link.href} className="cv-link">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    {icons.github}
+                  </svg>
+                  {entry.link.label}
+                </a>
+              )}
+            </span>
           )
         )}
       </div>

@@ -147,6 +147,18 @@
   color: var(--cv-accent);
 }
 
+.cv-tagline {
+  color: #333;
+}
+
+.cv-links {
+  white-space: nowrap;
+}
+
+.cv-links .cv-sep {
+  margin: 0 0.45em;
+}
+
 .cv-link svg {
   display: inline-block;
   width: 0.9em;

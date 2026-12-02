@@ -45,6 +45,8 @@ interface CvProjectSelection {
   bullets?: number[];
   /** CV-only lead paragraph, used instead of the project's `summary`. */
   cvSummary?: string;
+  /** Short "what it is" descriptor shown after the project name. */
+  cvTagline?: string;
   /** CV-only wording that replaces the selected bullets (the site keeps its own). */
   cvBullets?: string[];
 }
@@ -141,6 +143,7 @@ export const cvConfig = {
   projects: [
     {
       id: "genai-launchpad",
+      cvTagline: "Production-ready GenAI backend starter kit",
       description: true,
       cvSummary:
         "A forkable Python starter kit for production-ready GenAI backends, so teams stop rebuilding the same plumbing.",
@@ -152,6 +155,7 @@ export const cvConfig = {
     },
     {
       id: "mcp-toolkit",
+      cvTagline: "MCP agent toolkit for Python",
       description: true,
       cvSummary:
         "A plug-and-play Python package for building MCP-based AI agents without the usual boilerplate.",
@@ -205,12 +209,18 @@ export interface CvEntry {
   period: string;
   /** e.g. "In progress", shown muted after the title. */
   status?: string;
+  /** Short descriptor shown after the title (projects). */
+  tagline?: string;
+  /** Portfolio page with the full write-up, shown right-aligned on the title line. */
+  details?: string;
   /** Repository link, shown right-aligned on the title line. */
   link?: { href: string; label: string };
   description?: string;
   bullets: string[];
   groups?: { title: string; description?: string; bullets: string[] }[];
 }
+
+const website = "https://hsahni55h.github.io";
 
 export function getCv() {
   const experience: CvEntry[] = cvConfig.experience.flatMap((sel) => {
@@ -249,6 +259,8 @@ export function getCv() {
             title: p.title,
             period: shortPeriod(p.period),
             status: p.status,
+            tagline: sel.cvTagline,
+            details: `${website}/projects#${p.id}`,
             link: p.github ? { href: p.github, label: "GitHub" } : undefined,
             description: sel.description
               ? (sel.cvSummary ?? p.summary)
@@ -282,7 +294,6 @@ export function getCv() {
     return [{ label: sel.label ?? c.title, value: items.join(", ") }];
   });
 
-  const website = "https://hsahni55h.github.io";
   const contacts = [
     ...(cvConfig.phone
       ? [

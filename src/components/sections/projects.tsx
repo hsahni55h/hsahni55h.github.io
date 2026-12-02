@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { projects, type Project } from "@/content";
 
@@ -241,6 +241,44 @@ function ProjectModal({
 // ── Projects Section ────────────────────────────────────────
 export function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
+  const [highlighted, setHighlighted] = useState<string | null>(null);
+  const fade = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  // Deep links (e.g. /projects#genai-launchpad from the CV) reveal the card,
+  // highlight it and open its details, where the Code link lives.
+  useEffect(() => {
+    let open: ReturnType<typeof setTimeout> | undefined;
+    const openFromHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const project = projects.find((p) => p.id === id);
+      if (!project) return;
+      clearTimeout(fade.current);
+      clearTimeout(open);
+      setHighlighted(id);
+      const reveal = () =>
+        document.getElementById(id)?.scrollIntoView({ block: "start" });
+      requestAnimationFrame(reveal);
+      open = setTimeout(() => {
+        reveal();
+        setSelected(project);
+      }, 450);
+    };
+    const t = setTimeout(openFromHash, 0);
+    window.addEventListener("hashchange", openFromHash);
+    return () => {
+      clearTimeout(t);
+      clearTimeout(open);
+      clearTimeout(fade.current);
+      window.removeEventListener("hashchange", openFromHash);
+    };
+  }, []);
+
+  const closeModal = () => {
+    setSelected(null);
+    // Keep the deep-linked card highlighted briefly after the pop-up closes.
+    clearTimeout(fade.current);
+    fade.current = setTimeout(() => setHighlighted(null), 2000);
+  };
 
   return (
     <section id="projects" className="py-24 px-6">
@@ -262,6 +300,8 @@ export function Projects() {
             return (
               <motion.li
                 key={project.id}
+                id={project.id}
+                className="scroll-mt-24"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
@@ -271,7 +311,11 @@ export function Projects() {
                   type="button"
                   onClick={() => setSelected(project)}
                   aria-haspopup="dialog"
-                  className="group w-full text-left rounded-xl border border-cyber-border p-5 sm:p-6 bg-[#050f1f]/80 hover:border-cyber-cyan/40 focus-visible:border-cyber-cyan transition-colors duration-300"
+                  className={`group w-full text-left rounded-xl border p-5 sm:p-6 bg-[#050f1f]/80 hover:border-cyber-cyan/40 focus-visible:border-cyber-cyan transition-all duration-700 ${
+                    highlighted === project.id
+                      ? "border-cyber-cyan ring-2 ring-cyber-cyan/50 shadow-[0_0_24px_rgba(0,245,255,0.25)]"
+                      : "border-cyber-border"
+                  }`}
                 >
                   {/* Title + period */}
                   <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
@@ -334,9 +378,7 @@ export function Projects() {
 
       {/* Detail Modal */}
       <AnimatePresence>
-        {selected && (
-          <ProjectModal project={selected} onClose={() => setSelected(null)} />
-        )}
+        {selected && <ProjectModal project={selected} onClose={closeModal} />}
       </AnimatePresence>
     </section>
   );
