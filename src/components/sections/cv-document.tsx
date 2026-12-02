@@ -108,7 +108,7 @@ export default function CvDocument({
         </p>
       </header>
 
-      <p className="cv-summary">{cv.summary}</p>
+      {cv.summary && <p className="cv-summary">{cv.summary}</p>}
 
       <section>
         <h2>Skills</h2>

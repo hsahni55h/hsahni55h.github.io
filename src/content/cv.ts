@@ -55,9 +55,8 @@ export const cvConfig = {
   showGithub: false,
   /** Target roles, shown under the name. */
   headline: "AI Engineer · ML Engineer · Data Scientist",
-  // TODO confirm: written from about.ts and experience.ts; replace with your own wording.
-  summary:
-    "Data scientist and AI engineer building ML and GenAI systems end to end, from data and models to production. Strong in predictive modelling, multi-agent and RAG systems, and MLOps on Azure and Databricks; driven by agentic AI.",
+  // Lead paragraph under the contact line. Left empty (hidden) for now; add text to show it.
+  summary: "",
   /**
    * Skill rows, one per category from skills.ts, in this order. `items` picks a
    * subset (names must match skills.ts); omit it to list every item.
