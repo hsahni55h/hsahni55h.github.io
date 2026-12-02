@@ -134,7 +134,7 @@ export const cvConfig = {
     {
       id: "jetbrain-robotics",
       cvBullets: [
-        "Implemented SLAM and motion planning (TEB, DWA) for mobile robots with LiDAR, IMU, sonar and wheel encoders.",
+        "Built SLAM and motion planning (TEB, DWA) for mobile robots with LiDAR, IMU, sonar and wheel encoders.",
         "Ported the navigation stack to ROS 2 with SLAM Toolbox and Nav2, automated with Docker and shell scripts.",
         "Tested in AWS RoboMaker and Gazebo simulation (custom URDF sensor models) before deploying to real robots.",
       ],
