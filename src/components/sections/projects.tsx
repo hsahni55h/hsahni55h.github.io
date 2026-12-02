@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { projects, type Project } from "@/content";
 
@@ -18,7 +18,15 @@ function GitHubIcon({ className = "w-4 h-4" }: { className?: string }) {
 
 function VideoIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <polygon points="5 3 19 12 5 21 5 3" />
     </svg>
   );
@@ -26,7 +34,15 @@ function VideoIcon({ className = "w-4 h-4" }: { className?: string }) {
 
 function CloseIcon() {
   return (
-    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      className="w-5 h-5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <line x1="18" y1="6" x2="6" y2="18" />
       <line x1="6" y1="6" x2="18" y2="18" />
     </svg>
@@ -35,25 +51,48 @@ function CloseIcon() {
 
 function ExternalLinkIcon() {
   return (
-    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      className="w-4 h-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />
     </svg>
   );
 }
 
 // ── Course / context label ──────────────────────────────────
-function ProjectContext({ project, className = "" }: { project: Project; className?: string }) {
+function ProjectContext({
+  project,
+  className = "",
+}: {
+  project: Project;
+  className?: string;
+}) {
   return (
-    <p className={`text-xs font-mono tracking-[1px] text-cyber-violet ${className}`}>
-      {project.course ? (
-        <>
-          <span className="text-cyber-muted">Chalmers MSc course · </span>
-          {project.course}
-        </>
-      ) : (
-        <span className="text-cyber-muted">Personal project</span>
+    <div
+      className={`flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs font-mono tracking-[1px] text-cyber-violet ${className}`}
+    >
+      <p>
+        {project.course ? (
+          <>
+            <span className="text-cyber-muted">Chalmers MSc course · </span>
+            {project.course}
+          </>
+        ) : (
+          <span className="text-cyber-muted">Personal project</span>
+        )}
+      </p>
+      {project.status && (
+        <span className="whitespace-nowrap rounded-full border border-cyber-green/40 bg-cyber-green/10 px-2 py-0.5 text-cyber-green uppercase tracking-[2px]">
+          ● {project.status}
+        </span>
       )}
-    </p>
+    </div>
   );
 }
 
@@ -127,6 +166,11 @@ function ProjectModal({
 
         {/* Body */}
         <div className="p-6 space-y-6">
+          {project.tagline && (
+            <p className="text-sm italic text-cyber-cyan/90 leading-relaxed">
+              {project.tagline}
+            </p>
+          )}
           {/* Bullets */}
           <ul className="space-y-3">
             {project.bullets.map((bullet, j) => (
@@ -139,6 +183,12 @@ function ProjectModal({
               </li>
             ))}
           </ul>
+
+          {project.statusNote && (
+            <p className="text-xs font-mono text-cyber-muted leading-relaxed tracking-[0.5px]">
+              {project.statusNote}
+            </p>
+          )}
 
           {/* Videos */}
           {project.videos && project.videos.length > 0 && (
@@ -191,6 +241,44 @@ function ProjectModal({
 // ── Projects Section ────────────────────────────────────────
 export function Projects() {
   const [selected, setSelected] = useState<Project | null>(null);
+  const [highlighted, setHighlighted] = useState<string | null>(null);
+  const fade = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  // Deep links (e.g. /projects#genai-launchpad from the CV) reveal the card,
+  // highlight it and open its details, where the Code link lives.
+  useEffect(() => {
+    let open: ReturnType<typeof setTimeout> | undefined;
+    const openFromHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const project = projects.find((p) => p.id === id);
+      if (!project) return;
+      clearTimeout(fade.current);
+      clearTimeout(open);
+      setHighlighted(id);
+      const reveal = () =>
+        document.getElementById(id)?.scrollIntoView({ block: "start" });
+      requestAnimationFrame(reveal);
+      open = setTimeout(() => {
+        reveal();
+        setSelected(project);
+      }, 450);
+    };
+    const t = setTimeout(openFromHash, 0);
+    window.addEventListener("hashchange", openFromHash);
+    return () => {
+      clearTimeout(t);
+      clearTimeout(open);
+      clearTimeout(fade.current);
+      window.removeEventListener("hashchange", openFromHash);
+    };
+  }, []);
+
+  const closeModal = () => {
+    setSelected(null);
+    // Keep the deep-linked card highlighted briefly after the pop-up closes.
+    clearTimeout(fade.current);
+    fade.current = setTimeout(() => setHighlighted(null), 2000);
+  };
 
   return (
     <section id="projects" className="py-24 px-6">
@@ -212,6 +300,8 @@ export function Projects() {
             return (
               <motion.li
                 key={project.id}
+                id={project.id}
+                className="scroll-mt-24"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
@@ -221,7 +311,11 @@ export function Projects() {
                   type="button"
                   onClick={() => setSelected(project)}
                   aria-haspopup="dialog"
-                  className="group w-full text-left rounded-xl border border-cyber-border p-5 sm:p-6 bg-[#050f1f]/80 hover:border-cyber-cyan/40 focus-visible:border-cyber-cyan transition-colors duration-300"
+                  className={`group w-full text-left rounded-xl border p-5 sm:p-6 bg-[#050f1f]/80 hover:border-cyber-cyan/40 focus-visible:border-cyber-cyan transition-all duration-700 ${
+                    highlighted === project.id
+                      ? "border-cyber-cyan ring-2 ring-cyber-cyan/50 shadow-[0_0_24px_rgba(0,245,255,0.25)]"
+                      : "border-cyber-border"
+                  }`}
                 >
                   {/* Title + period */}
                   <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
@@ -237,7 +331,15 @@ export function Projects() {
 
                   <ProjectContext project={project} className="mt-2" />
 
-                  <p className="mt-3 text-sm text-foreground/85 leading-relaxed">
+                  {project.tagline && (
+                    <p className="mt-3 text-sm italic text-cyber-cyan/90 leading-relaxed">
+                      {project.tagline}
+                    </p>
+                  )}
+
+                  <p
+                    className={`${project.tagline ? "mt-2" : "mt-3"} text-sm text-foreground/85 leading-relaxed`}
+                  >
                     {project.summary ?? project.bullets[0]}
                   </p>
 
@@ -276,12 +378,7 @@ export function Projects() {
 
       {/* Detail Modal */}
       <AnimatePresence>
-        {selected && (
-          <ProjectModal
-            project={selected}
-            onClose={() => setSelected(null)}
-          />
-        )}
+        {selected && <ProjectModal project={selected} onClose={closeModal} />}
       </AnimatePresence>
     </section>
   );

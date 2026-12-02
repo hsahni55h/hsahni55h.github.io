@@ -34,8 +34,10 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Build
+      - name: Build (+ CV PDF via preinstalled Chrome)
         run: npm run build
+        env:
+          CV_PDF_REQUIRED: "1"
 
       - name: Upload artifact
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'

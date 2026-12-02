@@ -5,7 +5,8 @@ export interface SkillSubgroup {
 }
 
 export interface SkillCategory {
-  id: "data" | "genai" | "ml" | "devops" | "robotics" | "languages";
+  id:
+    "data" | "genai" | "ml" | "devops" | "software" | "robotics" | "languages";
   title: string;
   /** One factual line on how the skills are used. */
   blurb: string;
@@ -14,28 +15,26 @@ export interface SkillCategory {
 
 export const skills: SkillCategory[] = [
   {
-    id: "data",
-    title: "Data Engineering & Cloud",
-    // TODO confirm: general wording, edit freely.
-    blurb: "Designing scalable data and feature pipelines on lakehouse platforms and the cloud.",
-    groups: [
-      { label: "Platforms", items: ["Azure Databricks", "Unity Catalog", "Delta Lake", "Databricks SQL"] },
-      { label: "Processing", items: ["PySpark", "ETL/ELT pipelines"] },
-      { label: "Cloud", items: ["Azure Data Factory", "Azure Service Bus", "Azure Functions", "AWS"] },
-      { label: "Databases", items: ["PostgreSQL", "Microsoft SQL Server"] },
-    ],
-  },
-  {
     id: "genai",
     title: "Generative AI & Agents",
     // TODO confirm: general wording, edit freely.
-    blurb: "Building LLM-powered agents and retrieval systems that work on real business data.",
+    blurb:
+      "Building LLM-powered agents and retrieval systems that work on real business data.",
     groups: [
-      { label: "Agents", items: ["LangChain", "LangGraph", "AutoGen", "MCP", "Multi-agent systems"] },
-      { label: "Retrieval", items: ["RAG", "Embeddings", "Vector search"] },
       {
-        label: "LLMs",
-        items: ["OpenAI", "Gemini", "Claude", "Prompt engineering", "Fine-tuning", "LLM evaluation"],
+        label: "Frameworks",
+        items: ["LangChain", "LangGraph", "AutoGen", "MCP"],
+      },
+      {
+        label: "Techniques",
+        items: [
+          "RAG",
+          "Vector & hybrid search (Azure AI Search)",
+          "Multi-agent systems",
+          "Prompt engineering",
+          "Fine-tuning",
+          "LLM evaluation",
+        ],
       },
     ],
   },
@@ -43,20 +42,20 @@ export const skills: SkillCategory[] = [
     id: "ml",
     title: "Machine Learning & Data Science",
     // TODO confirm: general wording, edit freely.
-    blurb: "Training, deploying and monitoring ML models, from prediction to time-series forecasting.",
+    blurb:
+      "Training, deploying and monitoring ML models, from prediction to time-series forecasting.",
     groups: [
       {
         label: "Frameworks",
         items: [
           "PyTorch",
           "TensorFlow",
-          "Scikit-learn",
+          "scikit-learn",
           "XGBoost",
           "statsmodels",
           "Nixtla",
-          "Pandas",
+          "pandas",
           "NumPy",
-          "MLflow",
         ],
       },
       {
@@ -74,41 +73,115 @@ export const skills: SkillCategory[] = [
     ],
   },
   {
-    id: "devops",
-    title: "DevOps & MLOps",
-    // TODO confirm: blurb written from the skill list.
-    blurb: "Containerising, deploying and monitoring ML services, plus the APIs and front ends around them.",
+    id: "data",
+    title: "Data Engineering & Cloud",
+    // TODO confirm: general wording, edit freely.
+    blurb:
+      "Designing scalable data and feature pipelines on lakehouse platforms and the cloud.",
     groups: [
       {
-        label: "Infrastructure & CI/CD",
-        items: ["Docker", "Kubernetes", "Terraform", "Azure DevOps", "GitHub Actions", "CI/CD", "Git"],
+        label: "Data platforms & processing",
+        items: [
+          "Azure Databricks",
+          "Unity Catalog",
+          "Delta Lake",
+          "Databricks SQL",
+          "PySpark",
+          "ETL/ELT pipelines",
+          "PostgreSQL",
+          "Microsoft SQL Server",
+        ],
       },
-      { label: "APIs & backend", items: ["FastAPI", "Flask", "REST APIs", "SSE", "Pydantic", "SQLAlchemy"] },
-      { label: "Observability & testing", items: ["OpenTelemetry", "Azure Monitor", "pytest"] },
-      { label: "Frontend", items: ["React", "TypeScript", "Vite", "Next.js"] },
+      {
+        label: "Cloud services",
+        items: [
+          "Azure Data Factory",
+          "Azure Service Bus",
+          "Azure Functions",
+          "Azure Key Vault",
+          "AWS",
+        ],
+      },
     ],
   },
   {
-    id: "robotics",
-    title: "Robotics & Control",
-    // TODO confirm: general wording, edit freely.
-    blurb: "SLAM, motion planning and autonomous navigation for mobile robots, from research to teaching.",
+    id: "devops",
+    title: "MLOps & DevOps",
+    // TODO confirm: blurb written from the skill list.
+    blurb: "Tracking, deploying and monitoring ML models and services.",
     groups: [
       {
-        label: "Robotics",
-        items: ["ROS/ROS2", "SLAM", "Gazebo", "Motion planning", "Autonomous navigation", "Sensor fusion"],
+        label: "MLOps & CI/CD",
+        items: [
+          "MLflow",
+          "Docker",
+          "Terraform",
+          "Azure DevOps",
+          "GitHub Actions",
+          "CI/CD",
+          "Git",
+        ],
       },
       {
-        label: "Optimisation & simulation",
-        items: ["MILP optimisation (Gurobi, Z3)", "OpenDLV", "NetLogo simulation"],
+        label: "Observability & testing",
+        items: ["OpenTelemetry", "Azure Monitor", "pytest"],
       },
+    ],
+  },
+  {
+    id: "software",
+    title: "Software Engineering",
+    // TODO confirm: blurb written from the skill list.
+    blurb: "The APIs and frontends that put models in front of users.",
+    groups: [
+      {
+        label: "APIs & backend",
+        items: [
+          "FastAPI",
+          "Flask",
+          "REST APIs",
+          "SSE",
+          "Pydantic",
+          "SQLAlchemy",
+        ],
+      },
+      { label: "Frontend", items: ["React", "TypeScript", "Next.js"] },
     ],
   },
   {
     id: "languages",
     title: "Languages",
     // TODO confirm: blurb written from the skill list.
-    blurb: "Python and SQL every day, plus systems and scientific languages when the job needs them.",
-    groups: [{ items: ["Python", "SQL", "C++", "Go", "MATLAB", "Bash"] }],
+    blurb:
+      "Python and SQL every day, plus systems and scientific languages when the job needs them.",
+    groups: [{ items: ["Python", "SQL", "MATLAB", "Bash"] }],
+  },
+  {
+    id: "robotics",
+    title: "Robotics & Control",
+    // TODO confirm: general wording, edit freely.
+    blurb:
+      "SLAM, motion planning and autonomous navigation for mobile robots, from research to teaching.",
+    groups: [
+      {
+        label: "Robotics",
+        items: [
+          "ROS/ROS 2",
+          "SLAM",
+          "Gazebo",
+          "Motion planning",
+          "Autonomous navigation",
+          "Sensor fusion",
+        ],
+      },
+      {
+        label: "Optimisation & simulation",
+        items: [
+          "MILP optimisation (Gurobi, Z3)",
+          "OpenDLV",
+          "NetLogo simulation",
+        ],
+      },
+    ],
   },
 ];

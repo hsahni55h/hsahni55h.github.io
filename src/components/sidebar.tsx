@@ -70,6 +70,15 @@ function AwardIcon() {
   );
 }
 
+function FileIcon() {
+  return (
+    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <path d="M14 2v6h6M8 13h8M8 17h5" />
+    </svg>
+  );
+}
+
 function MailIcon() {
   return (
     <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -102,8 +111,9 @@ const navItems = [
   { href: "/", label: "Home", icon: <HomeIcon /> },
   { href: "/about", label: "About", icon: <UserIcon /> },
   { href: "/experience", label: "Experience", icon: <BriefcaseIcon /> },
-  { href: "/skills", label: "Skills", icon: <ZapIcon /> },
   { href: "/projects", label: "Projects", icon: <CodeIcon /> },
+  { href: "/skills", label: "Skills", icon: <ZapIcon /> },
+  { href: "/cv", label: "CV", icon: <FileIcon /> },
   { href: "/education", label: "Education", icon: <GradCapIcon /> },
   { href: "/certifications", label: "Certifications", icon: <AwardIcon /> },
   { href: "/contact", label: "Contact", icon: <MailIcon /> },
