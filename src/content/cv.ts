@@ -67,7 +67,7 @@ export const cvConfig = {
       items: [
         "PyTorch",
         "TensorFlow",
-        "Scikit-learn",
+        "scikit-learn",
         "XGBoost",
         "statsmodels",
         "Nixtla",
@@ -104,7 +104,7 @@ export const cvConfig = {
       id: "robotics",
       label: "Robotics",
       items: [
-        "ROS/ROS2",
+        "ROS/ROS 2",
         "SLAM",
         "Gazebo",
         "Motion planning",

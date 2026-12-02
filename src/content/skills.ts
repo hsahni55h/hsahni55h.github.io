@@ -50,11 +50,11 @@ export const skills: SkillCategory[] = [
         items: [
           "PyTorch",
           "TensorFlow",
-          "Scikit-learn",
+          "scikit-learn",
           "XGBoost",
           "statsmodels",
           "Nixtla",
-          "Pandas",
+          "pandas",
           "NumPy",
         ],
       },
@@ -132,7 +132,7 @@ export const skills: SkillCategory[] = [
     id: "software",
     title: "Software Engineering",
     // TODO confirm: blurb written from the skill list.
-    blurb: "The APIs and front ends that put models in front of users.",
+    blurb: "The APIs and frontends that put models in front of users.",
     groups: [
       {
         label: "APIs & backend",
@@ -166,7 +166,7 @@ export const skills: SkillCategory[] = [
       {
         label: "Robotics",
         items: [
-          "ROS/ROS2",
+          "ROS/ROS 2",
           "SLAM",
           "Gazebo",
           "Motion planning",

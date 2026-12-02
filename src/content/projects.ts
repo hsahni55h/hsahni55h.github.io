@@ -39,11 +39,11 @@ export const projects: Project[] = [
       "Docker",
     ],
     bullets: [
-      "Building an open starter kit for GenAI backends, shaped by hands-on experience with GenAI systems. The aim is for anyone to fork it and move straight to their own use case, with production readiness as the target.",
-      "Designed a layered architecture (API → services → agents → storage) with dependency injection and per-environment configuration (dev, staging, prod). Secrets stay in environment variables.",
-      "Implemented multi-agent orchestration: an LLM router that picks a specialist agent, plus parallel fan-out to several agents, all with typed, structured outputs.",
+      "Shaped by hands-on experience building GenAI systems, so anyone can fork it and move straight to their own use case.",
+      "Designed a layered architecture (API → services → agents → storage) with dependency injection and per-environment configuration (dev, staging, prod).",
+      "Implemented multi-agent orchestration with Pydantic AI: an LLM router that picks a specialist agent, plus parallel fan-out to several agents, all with typed, structured outputs.",
       "Built a RAG ingestion pipeline (chunking → embeddings → vector store) behind swappable interfaces, so the vector store and embedding provider can change without touching agent code.",
-      "Added conversation memory using Redis as a fast session cache and Postgres for durable history, with token-aware context windowing. This keeps application instances stateless so they can scale horizontally.",
+      "Added conversation memory using Redis as a fast session cache and PostgreSQL for durable history, with token-aware context windowing. This keeps application instances stateless so they can scale horizontally.",
       "Integrated MCP in both directions: agents can use external MCP tools, and the app can expose itself as an MCP server.",
       "Set up observability and deployment: OpenTelemetry tracing with Arize Phoenix, structured JSON logs with request IDs, and a multi-stage Docker image running as a non-root user under Gunicorn.",
     ],
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     period: "Oct 2023 – Jan 2024",
     bullets: [
       "Developed an automated pipeline linking scheduler outputs with MPC for seamless task scheduling and trajectory planning.",
-      "Employed MILP optimization solvers (Gurobi, Z3) and MPC (CasADi) for precise trajectory control and efficient task allocation.",
+      "Employed MILP optimisation solvers (Gurobi, Z3) and MPC (CasADi) for precise trajectory control and efficient task allocation.",
       "Created a prototype for a dynamic online scheduler, enabling real-time task adjustments and trajectory translations in the MPC system.",
     ],
     videos: ["/images/Presentation_video_Scheduler_MPC.mp4"],
@@ -101,7 +101,7 @@ export const projects: Project[] = [
     period: "Mar 2023 – May 2023",
     bullets: [
       "Developed and implemented Generative Adversarial Networks (GANs), including Conditional GANs (Pix2Pix) and Cycle GANs, for accurate image translation across domains.",
-      "Analyzed network outputs, identified improvement areas, and fine-tuned models to ensure high-quality image translations and enhanced performance.",
+      "Analysed network outputs, identified improvement areas, and fine-tuned models to ensure high-quality image translations and enhanced performance.",
     ],
     github: "https://github.com/hsahni55h/TIF-360-Project-GANs-/tree/main",
   },
@@ -115,8 +115,8 @@ export const projects: Project[] = [
     period: "Mar 2023 – May 2023",
     bullets: [
       "Developed YOLOv5 Nano model for rapid cone detection on Kiwi car and integrating an adaptive steering algorithm to enhance autonomous vehicle control.",
-      "Implemented color-based object detection for blue paper and green Post-it notes using OpenCV, employing advanced image processing techniques.",
-      "Engineered a dynamic wandering system for Kiwi car, prioritizing object detection based on battery status and developing a comprehensive navigation plan.",
+      "Implemented colour-based object detection for blue paper and green Post-it notes using OpenCV, employing advanced image processing techniques.",
+      "Engineered a dynamic wandering system for Kiwi car, prioritising object detection based on battery status and developing a comprehensive navigation plan.",
     ],
     videos: ["/images/cone_detection.mp4", "/images/kiwi_detection.mp4"],
   },
@@ -126,7 +126,7 @@ export const projects: Project[] = [
     summary:
       "An agent-based model of how autonomous agents cooperate through delayed environmental signals, applied to drone search-and-rescue.", // TODO confirm: paraphrased from the bullets below
     course: "Simulation of Complex Systems",
-    techStack: ["NetLogo", "Agent-based Modeling", "Simulation"],
+    techStack: ["NetLogo", "Agent-based modelling", "Simulation"],
     period: "Nov 2022 – Dec 2022",
     bullets: [
       "Developed an agent-based model with bacteria to demonstrate communication and cooperation among autonomous agents via environmental signals.",

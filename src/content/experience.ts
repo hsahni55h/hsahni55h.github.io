@@ -46,7 +46,7 @@ export const experiences: Experience[] = [
           "An end-to-end defect detection system combining predictive modelling with GenAI root cause analysis to catch failures early and enable proactive action. Owned the data science, GenAI and backend development through to a working MVP.",
         bullets: [
           "Built and deployed a Weibull analysis tool with a single configurable interface, replacing a manual multi-step process and cutting analysis time from 20–30 minutes to 1–2 minutes.",
-          "Built a series of data science and GenAI prototypes for the business to test as their needs evolved, then turned the selected prototype into a working MVP, including APIs and a front end.",
+          "Built a series of data science and GenAI prototypes for the business to test as their needs evolved, then turned the selected prototype into a working MVP, including APIs and a frontend.",
           "Worked with senior management, quality case managers, quality champions and consultants to turn requirements into data-driven solutions, iterating on their feedback.",
         ],
       },
@@ -127,10 +127,10 @@ export const experiences: Experience[] = [
     role: "Robotics Software Engineer",
     period: "September 2020 – June 2022",
     // TODO confirm: summary paraphrased from the bullets below.
-    summary: "Built SLAM and motion planning for autonomous mobile robots and ported the navigation stack to ROS2.",
+    summary: "Built SLAM and motion planning for autonomous mobile robots and ported the navigation stack to ROS 2.",
     bullets: [
       "Implemented SLAM and online motion planning algorithms (TEB, DWA) for autonomous mobile robots, interfacing with sonars, LiDAR, IMU, and wheel encoders.",
-      "Ported navigation stack to ROS2, integrating SLAM Toolbox and NAV2; built automation solutions with Docker and shell scripts.",
+      "Ported navigation stack to ROS 2, integrating SLAM Toolbox and Nav2; built automation solutions with Docker and shell scripts.",
       "Designed and tested algorithms in simulation on AWS RoboMaker, then deployed them to the real robots.",
       "Created URDF packages with camera, LiDAR, and IMU plugins for high-fidelity simulation in Gazebo.",
     ],
