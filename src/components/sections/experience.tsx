@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { experiences, type Experience as ExperienceItem } from "@/content";
 import { NeuronNode } from "@/components/neuron-node";
@@ -27,13 +27,11 @@ function BulletList({ bullets }: { bullets: string[] }) {
 
 function TimelineItem({
   exp,
-  index,
   expanded,
   onToggle,
   reduceMotion,
 }: {
   exp: ExperienceItem;
-  index: number;
   expanded: boolean;
   onToggle: () => void;
   reduceMotion: boolean;
@@ -43,12 +41,9 @@ function TimelineItem({
   const active = reduceMotion || inView;
   const panelId = useId();
   const current = /present/i.test(exp.period);
-  const detailCount =
-    (exp.bullets?.length ?? 0) +
-    (exp.projects?.reduce((n, p) => n + p.bullets.length, 0) ?? 0);
 
   return (
-    <li ref={ref} className="relative pl-10 sm:pl-14">
+    <li ref={ref} id={exp.id} className="relative pl-10 sm:pl-14 scroll-mt-24">
       <NeuronNode
         active={active}
         current={current}
@@ -77,10 +72,9 @@ function TimelineItem({
         >
           <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
             <div className="min-w-0">
-              <p className="text-xs font-mono text-cyber-muted tracking-[3px] uppercase mb-1">
-                Node {String(index + 1).padStart(2, "0")}
-                {current && <span className="text-cyber-green"> · Active</span>}
-              </p>
+              {current && (
+                <p className="text-xs font-mono text-cyber-green tracking-[3px] uppercase mb-1">● Active</p>
+              )}
               <h3 className="text-base sm:text-lg font-bold text-heading">{exp.role}</h3>
               <p className="text-sm text-foreground mt-0.5 font-medium tracking-[1px]">
                 {exp.company} · {exp.location}
@@ -105,7 +99,7 @@ function TimelineItem({
             >
               +
             </span>
-            {expanded ? "Collapse" : `Expand · ${detailCount} ${detailCount === 1 ? "detail" : "details"}`}
+            {expanded ? "Collapse" : "Expand"}
           </span>
         </button>
 
@@ -128,6 +122,14 @@ function TimelineItem({
                       <h4 className="text-sm font-bold text-heading font-mono tracking-[1px] mb-3">
                         {project.title}
                       </h4>
+                      {project.description && (
+                        <p className="text-sm text-foreground/90 leading-relaxed mb-3">{project.description}</p>
+                      )}
+                      {project.bullets.length > 0 && (
+                        <p className="text-xs font-mono uppercase tracking-[2px] text-cyber-muted mb-2">
+                          Key contributions
+                        </p>
+                      )}
                       <BulletList bullets={project.bullets} />
                     </div>
                   ))}
@@ -146,6 +148,27 @@ export function Experience() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState<Set<number>>(() => new Set());
   const allOpen = open.size === experiences.length;
+
+  // Deep links from the journey (e.g. /experience#volvo-master-thesis) open and reveal that role.
+  useEffect(() => {
+    let settle: ReturnType<typeof setTimeout> | undefined;
+    const openFromHash = () => {
+      const i = experiences.findIndex((e) => `#${e.id}` === window.location.hash);
+      if (i < 0) return;
+      setOpen((prev) => new Set(prev).add(i));
+      // Re-scroll once the page-enter animation and the expanded panel have settled.
+      const reveal = () => document.getElementById(experiences[i].id)?.scrollIntoView({ block: "start" });
+      requestAnimationFrame(reveal);
+      settle = setTimeout(reveal, 450);
+    };
+    const t = setTimeout(openFromHash, 0);
+    window.addEventListener("hashchange", openFromHash);
+    return () => {
+      clearTimeout(t);
+      clearTimeout(settle);
+      window.removeEventListener("hashchange", openFromHash);
+    };
+  }, []);
 
   const toggle = (i: number) =>
     setOpen((prev) => {
@@ -168,10 +191,7 @@ export function Experience() {
           Experience
           <span className="flex-1 h-px bg-gradient-to-r from-cyber-border to-transparent" />
         </motion.h2>
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs sm:text-sm font-mono text-cyber-muted tracking-[2px]">
-            {experiences.length} nodes · newest first · tap a node to expand
-          </p>
+        <div className="mb-10 flex justify-end">
           <button
             type="button"
             onClick={() =>
@@ -191,7 +211,6 @@ export function Experience() {
               <TimelineItem
                 key={`${exp.role}-${exp.period}`}
                 exp={exp}
-                index={i}
                 expanded={open.has(i)}
                 onToggle={() => toggle(i)}
                 reduceMotion={reduceMotion}

@@ -5,6 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/build-cv-pdf.mjs",
+    "cv:pdf": "node scripts/build-cv-pdf.mjs",
+    "cv:pdf:dev": "node scripts/build-cv-pdf.mjs --url http://localhost:3123/cv",
     "start": "next start",
     "lint": "eslint",
     "preflight": "npm run lint && npx tsc --noEmit && npm run build",
@@ -29,6 +32,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.6.2",
     "prettier": "^3.10.1",
+    "puppeteer-core": "^25.19.0",
     "tailwindcss": "^4",
     "typescript": "^6.0.3"
   },

@@ -42,7 +42,7 @@ function Milestone({
         <Link
           href={m.href}
           className={cn(
-            "group block rounded-xl border bg-[#050f1f]/80 p-4 sm:p-5 transition-colors duration-500",
+            "group block min-h-11 rounded-xl border bg-[#050f1f]/80 px-4 py-3 sm:px-5 sm:py-4 transition-colors duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan/70",
             active ? "border-cyber-cyan/25 hover:border-cyber-cyan/60" : "border-cyber-border"
           )}
         >
@@ -75,8 +75,7 @@ function Milestone({
           </div>
           <h3 className="mt-2 text-base sm:text-lg font-bold text-heading">{m.title}</h3>
           <p className="text-sm text-foreground font-medium tracking-[1px]">{m.org}</p>
-          <p className="mt-2 text-sm text-foreground/90 leading-relaxed">{m.blurb}</p>
-          <span className="mt-3 inline-flex items-center gap-1 text-xs font-mono uppercase tracking-[3px] text-cyber-muted group-hover:text-cyber-cyan transition-colors">
+          <span className="mt-2 inline-flex items-center gap-1 text-xs font-mono uppercase tracking-[3px] text-cyber-muted group-hover:text-cyber-cyan transition-colors">
             Details <span aria-hidden="true">→</span>
           </span>
         </Link>
@@ -90,7 +89,7 @@ export function Journey() {
   const trackRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section id="journey" aria-labelledby="journey-heading" className="px-4 sm:px-6 py-16 md:py-24">
+    <section id="journey" aria-labelledby="journey-heading" className="px-4 sm:px-6 py-16 md:py-24 overflow-x-clip">
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 20 }}
@@ -99,9 +98,6 @@ export function Journey() {
           transition={{ duration: 0.5 }}
           className="mb-10 md:mb-14 md:text-center"
         >
-          <p className="text-xs font-mono uppercase tracking-[4px] text-cyber-muted mb-3">
-            {`// ${journey.length} nodes · ~30 second read`}
-          </p>
           <h2
             id="journey-heading"
             className="text-3xl md:text-4xl font-bold text-heading tracking-[2px] uppercase"
@@ -109,13 +105,13 @@ export function Journey() {
             My journey
           </h2>
           <p className="mt-3 text-sm sm:text-base text-foreground/85 max-w-xl md:mx-auto">
-            From building robots to shipping enterprise AI. Scroll to fire each node.
+            From robotics to enterprise AI.
           </p>
         </motion.div>
 
         <div ref={trackRef} className="relative">
           <ScrollRail targetRef={trackRef} reduceMotion={reduceMotion} className="left-2 md:left-1/2" nodeOffset={28} />
-          <ol className="space-y-6 md:space-y-10">
+          <ol className="space-y-4 md:space-y-6">
             {journey.map((m, i) => (
               <Milestone key={`${m.year}-${m.title}`} m={m} index={i} reduceMotion={reduceMotion} />
             ))}

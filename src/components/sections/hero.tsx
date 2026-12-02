@@ -19,7 +19,7 @@ export function Hero() {
 
     if (!isDeleting && displayText === current) {
       // Pause before deleting
-      timeout = setTimeout(() => setIsDeleting(true), 2000);
+      timeout = setTimeout(() => setIsDeleting(true), 1500);
     } else if (isDeleting && displayText === "") {
       // Move to next tagline — use setTimeout to avoid synchronous setState in effect
       timeout = setTimeout(() => {
@@ -36,7 +36,7 @@ export function Hero() {
               : current.slice(0, displayText.length + 1)
           );
         },
-        isDeleting ? 25 : 50
+        isDeleting ? 18 : 35
       );
     }
 
@@ -66,9 +66,9 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8, duration: 0.5 }}
-          className="mt-4 h-8 md:h-10"
+          className="mt-4 h-14 md:h-10"
         >
-          <span className="text-lg md:text-2xl font-mono text-cyber-muted tracking-[3px]">
+          <span className="text-base md:text-2xl leading-7 md:leading-normal font-mono text-cyber-muted tracking-[1.5px] md:tracking-[3px]">
             {displayText}
             <span className="cursor-blink" />
           </span>

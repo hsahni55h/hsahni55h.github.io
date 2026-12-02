@@ -37,6 +37,12 @@ const iconPaths: Record<SkillCategory["id"], ReactNode> = {
       <path d="M18.5 2v3.8h-3.8M5.5 22v-3.8h3.8" />
     </>
   ),
+  software: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 9h18M7 6.5h.01M10 6.5h.01M9 13l-2 2 2 2M15 13l2 2-2 2" />
+    </>
+  ),
   robotics: (
     <>
       <rect x="5" y="8" width="14" height="11" rx="2" />
@@ -64,27 +70,38 @@ function CategoryIcon({ id }: { id: SkillCategory["id"] }) {
   );
 }
 
-function CategoryCard({ category, index }: { category: SkillCategory; index: number }) {
+function CategoryCard({ category }: { category: SkillCategory }) {
   const reduceMotion = useReducedMotion() ?? false;
   return (
     <motion.li
       initial={reduceMotion ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.4, delay: reduceMotion ? 0 : (index % 2) * 0.08 }}
-      className="h-full rounded-xl border border-cyber-border bg-[#060d1a]/80 p-5 sm:p-6"
+      transition={{ duration: 0.4 }}
+      className="rounded-xl border border-cyber-border bg-[#060d1a]/80 p-5 sm:p-6 lg:p-8 lg:grid lg:grid-cols-[17rem_1fr] lg:gap-10"
     >
-      <div className="flex items-center gap-4">
-        <span className="shrink-0 flex items-center justify-center w-10 h-10 rounded-lg border border-cyber-cyan/30 bg-cyber-cyan/5 text-cyber-cyan">
-          <CategoryIcon id={category.id} />
-        </span>
-        <h3 className="min-w-0 text-lg font-semibold text-heading leading-snug">{category.title}</h3>
+      <div>
+        <div className="flex items-center gap-4">
+          <span className="shrink-0 flex items-center justify-center w-10 h-10 rounded-lg border border-cyber-cyan/30 bg-cyber-cyan/5 text-cyber-cyan">
+            <CategoryIcon id={category.id} />
+          </span>
+          <h3 className="min-w-0 text-lg font-semibold text-heading leading-snug">
+            {category.title}
+          </h3>
+        </div>
+        <p className="mt-3 text-sm text-cyber-muted leading-relaxed">
+          {category.blurb}
+        </p>
       </div>
-      <p className="mt-3 text-sm text-cyber-muted leading-relaxed">{category.blurb}</p>
 
-      <div className="mt-5 space-y-4">
+      <div className="mt-5 lg:mt-0 grid gap-5 sm:grid-cols-2">
         {category.groups.map((group) => (
-          <div key={group.label ?? category.id}>
+          <div
+            key={group.label ?? category.id}
+            className={
+              category.groups.length === 1 ? "sm:col-span-2" : undefined
+            }
+          >
             {group.label && (
               <h4 className="mb-2 text-[13px] font-semibold tracking-[0.5px] text-heading">
                 {group.label}
@@ -122,9 +139,9 @@ export function Skills() {
           <span className="flex-1 h-px bg-gradient-to-r from-cyber-border to-transparent" />
         </motion.h2>
 
-        <ul className="grid gap-5 lg:grid-cols-2">
-          {skills.map((category, i) => (
-            <CategoryCard key={category.id} category={category} index={i} />
+        <ul className="flex flex-col gap-5">
+          {skills.map((category) => (
+            <CategoryCard key={category.id} category={category} />
           ))}
         </ul>
       </div>

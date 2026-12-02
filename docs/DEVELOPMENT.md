@@ -108,12 +108,16 @@ This file contains all your data as TypeScript objects. Example — to add a new
 
 ### Updating Your CV/Resume
 
-Replace the PDF files in the `public/` folder:
+The CV at `/cv` is generated from the content files. Choose which roles,
+bullets and projects appear (and the CV summary) in `src/content/cv.ts`.
 
-```bash
-cp /path/to/your/new/Himanshu_CV.pdf public/Himanshu_CV.pdf
-cp /path/to/your/new/Himanshu_Resume.pdf public/Himanshu_Resume.pdf
-```
+`npm run build` prints `/cv` to `out/Himanshu_Sahni_CV.pdf` (the `postbuild`
+script, `scripts/build-cv-pdf.mjs`, using your installed Google Chrome; set
+`CHROME_PATH` if it lives elsewhere). It warns if the CV is longer than one page.
+
+While `npm run dev` is running on port 3123, run `npm run cv:pdf:dev` to
+generate `public/Himanshu_Sahni_CV.pdf` (gitignored) so the Download button
+works in dev. Without it, the page offers browser print instead.
 
 ### Updating Your Profile Photo
 

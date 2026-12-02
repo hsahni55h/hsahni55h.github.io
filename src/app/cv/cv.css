@@ -1,0 +1,279 @@
+/* CV paper: a recreation of the Overleaf template, independent of the site theme. */
+
+.cv-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.cv-scale {
+  width: 8.5in;
+  transform-origin: top left;
+}
+
+.cv-paper {
+  --cv-accent: rgb(66, 110, 190);
+  box-sizing: border-box;
+  width: 8.5in;
+  min-height: 11in;
+  padding: 1.2cm;
+  background: #fff;
+  color: #000;
+  font-family:
+    var(--font-cv), "Latin Modern Roman", "CMU Serif", Georgia,
+    "Times New Roman", serif;
+  font-size: 10pt;
+  line-height: 1.2;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  border-radius: 2px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.cv-paper a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cv-header {
+  text-align: center;
+}
+
+.cv-header h1 {
+  margin: 0;
+  font-size: 14.4pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.cv-headline {
+  margin: 2pt 0 0;
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: var(--cv-accent);
+  letter-spacing: 0.02em;
+}
+
+.cv-contacts {
+  margin: 3pt 0 0;
+  font-size: 9pt;
+}
+
+.cv-contacts svg {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.3em;
+  vertical-align: -0.08em;
+  fill: currentColor;
+}
+
+.cv-contacts a {
+  color: var(--cv-accent);
+}
+
+.cv-contacts .cv-strong {
+  font-weight: 700;
+}
+
+.cv-sep {
+  margin: 0 0.6em;
+  color: #808080;
+}
+
+.cv-summary {
+  margin: 6pt 0 0;
+  hyphens: auto;
+}
+
+.cv-paper h2 {
+  margin: 9pt 0 3pt;
+  padding-bottom: 1.5pt;
+  border-bottom: 0.8pt solid var(--cv-accent);
+  color: var(--cv-accent);
+  font-size: 12pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.15;
+}
+
+.cv-skills {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.cv-skills th {
+  padding: 0 1em 0 0;
+  font-weight: 700;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.cv-skills td {
+  padding: 0;
+}
+
+.cv-entry {
+  margin-top: 2pt;
+}
+
+.cv-entry-head {
+  font-size: 10.5pt;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1em;
+  margin-bottom: 1pt;
+}
+
+.cv-date {
+  font-size: 10pt;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.cv-status {
+  font-style: italic;
+  color: #555;
+}
+
+.cv-paper a.cv-link {
+  color: var(--cv-accent);
+}
+
+.cv-tagline {
+  color: #333;
+}
+
+.cv-links {
+  white-space: nowrap;
+}
+
+.cv-links .cv-sep {
+  margin: 0 0.45em;
+}
+
+.cv-link svg {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.3em;
+  vertical-align: -0.08em;
+  fill: currentColor;
+}
+
+.cv-subgroup {
+  margin-top: 4pt;
+}
+
+.cv-subgroup-title {
+  font-style: italic;
+  font-weight: 600;
+  color: #111;
+  break-after: avoid;
+}
+
+.cv-desc,
+.cv-subgroup-desc {
+  margin: 1pt 0 0;
+  hyphens: auto;
+}
+
+.cv-entry + .cv-entry {
+  margin-top: 7pt;
+}
+
+.cv-paper ul {
+  margin: 1pt 0 0;
+  padding-left: 1.2em;
+  list-style: none;
+}
+
+.cv-paper li {
+  position: relative;
+  hyphens: auto;
+  break-inside: avoid;
+}
+
+.cv-paper h2,
+.cv-entry-head {
+  break-after: avoid;
+}
+
+.cv-paper li::before {
+  content: "\2022";
+  position: absolute;
+  left: -0.8em;
+}
+
+/* Zero page margin: Chrome leaves @page margins transparent, which dark PDF
+   viewers show as black. The white margin comes from the paper padding instead,
+   cloned onto every page. */
+@page {
+  size: letter;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    background-image: none !important;
+    overflow: visible !important;
+  }
+
+  /* Site-wide scanline/pattern overlays must not reach the paper. */
+  html::before,
+  html::after,
+  body::before,
+  body::after {
+    display: none !important;
+    content: none !important;
+    background: none !important;
+  }
+
+  body:has(.cv-modal) > *:not(.cv-modal) {
+    display: none !important;
+  }
+
+  .cv-modal {
+    position: static !important;
+    overflow: visible !important;
+    background: #fff !important;
+    backdrop-filter: none !important;
+  }
+
+  .cv-modal-bar {
+    display: none !important;
+  }
+
+  .cv-modal-body {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .cv-scale {
+    transform: none !important;
+    visibility: visible !important;
+  }
+
+  .cv-frame {
+    height: auto !important;
+    overflow: visible;
+  }
+
+  .cv-paper {
+    width: auto;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    box-shadow: none;
+    border-radius: 0;
+    min-height: 0;
+  }
+}
