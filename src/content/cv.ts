@@ -258,7 +258,6 @@ export function getCv() {
           {
             title: p.title,
             period: shortPeriod(p.period),
-            status: p.status,
             tagline: sel.cvTagline,
             details: `${website}/projects#${p.id}`,
             link: p.github ? { href: p.github, label: "GitHub" } : undefined,
