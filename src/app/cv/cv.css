@@ -16,7 +16,7 @@
   box-sizing: border-box;
   width: 8.5in;
   min-height: 11in;
-  padding: 0.35in 0.5in 0.3in;
+  padding: 1.5cm;
   background: #fff;
   color: #000;
   font-family:
@@ -200,10 +200,12 @@
   left: -0.8em;
 }
 
-/* Margins live on the page box so every printed page gets them, not just the first. */
+/* Zero page margin: Chrome leaves @page margins transparent, which dark PDF
+   viewers show as black. The white margin comes from the paper padding instead,
+   cloned onto every page. */
 @page {
   size: letter;
-  margin: 0.35in 0.5in 0.3in;
+  margin: 0;
 }
 
 @media print {
@@ -256,7 +258,8 @@
 
   .cv-paper {
     width: auto;
-    padding: 0;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
     box-shadow: none;
     border-radius: 0;
     min-height: 0;
