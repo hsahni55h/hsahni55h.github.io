@@ -111,7 +111,7 @@ export const projects: Project[] = [
     summary:
       "Autonomous navigation for a Kiwi car: YOLOv5 cone detection, adaptive steering, and a battery-aware wandering behaviour.", // TODO confirm: paraphrased from the bullets below
     course: "Autonomous Robots",
-    techStack: ["Python", "C++", "OpenDLV", "YOLO", "OpenCV"],
+    techStack: ["Python", "OpenDLV", "YOLO", "OpenCV"],
     period: "Mar 2023 – May 2023",
     bullets: [
       "Developed YOLOv5 Nano model for rapid cone detection on Kiwi car and integrating an adaptive steering algorithm to enhance autonomous vehicle control.",

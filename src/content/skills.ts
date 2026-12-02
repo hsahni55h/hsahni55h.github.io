@@ -154,7 +154,7 @@ export const skills: SkillCategory[] = [
     // TODO confirm: blurb written from the skill list.
     blurb:
       "Python and SQL every day, plus systems and scientific languages when the job needs them.",
-    groups: [{ items: ["Python", "SQL", "C++", "MATLAB", "Bash"] }],
+    groups: [{ items: ["Python", "SQL", "MATLAB", "Bash"] }],
   },
   {
     id: "robotics",

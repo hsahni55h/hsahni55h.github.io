@@ -41,6 +41,8 @@ export const cvConfig = {
   /** Shown in the CV contact line (rendered client-side only, and in the PDF). Leave empty to hide. */
   phone: "+46 76 553 12 14",
   showGithub: false,
+  /** Target roles, shown under the name. */
+  headline: "AI Engineer · ML Engineer · Data Scientist",
   // TODO confirm: written from about.ts and experience.ts; replace with your own wording.
   summary:
     "Data Scientist at Volvo Group building enterprise machine learning and generative AI systems, from prototype to production. MSc in Complex Adaptive Systems from Chalmers, with a background in robotics and autonomous navigation.",
@@ -132,7 +134,7 @@ export const cvConfig = {
   /** Institutions from education.ts, in this order. */
   education: [
     "Chalmers University of Technology",
-    "R.V. College of Engineering, Bangalore",
+    "R.V. College of Engineering",
   ],
 };
 
@@ -171,8 +173,10 @@ export interface CvEntry {
   role?: string;
   location?: string;
   period: string;
-  /** e.g. "In progress", shown muted where the date would be. */
+  /** e.g. "In progress", shown muted after the title. */
   status?: string;
+  /** Repository link, shown right-aligned on the title line. */
+  link?: { href: string; label: string };
   description?: string;
   bullets: string[];
   groups?: { title: string; description?: string; bullets: string[] }[];
@@ -213,6 +217,9 @@ export function getCv() {
             title: p.title,
             period: shortPeriod(p.period),
             status: p.status,
+            link: p.github
+              ? { href: p.github, label: hostOf(p.github) }
+              : undefined,
             description: sel.description ? p.summary : undefined,
             bullets: pick(p.bullets, sel.bullets),
           },
@@ -227,9 +234,7 @@ export function getCv() {
           {
             title: ed.institution,
             role: `${ed.degree} in ${ed.field}`,
-            location: ed.institution.includes(ed.location.split(",")[0])
-              ? undefined
-              : ed.location,
+            location: ed.location,
             period: ed.period,
             bullets: [],
           },
@@ -280,6 +285,7 @@ export function getCv() {
 
   return {
     name: siteConfig.name,
+    headline: cvConfig.headline,
     contacts,
     summary: cvConfig.summary,
     skillRows,

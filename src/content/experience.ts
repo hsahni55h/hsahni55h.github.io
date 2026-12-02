@@ -26,7 +26,8 @@ export const experiences: Experience[] = [
     role: "Data Scientist",
     period: "September 2024 – Present",
     // TODO confirm: summary paraphrased from the projects below.
-    summary: "Building ML and GenAI systems that support warranty and quality decisions across Volvo Group.",
+    summary:
+      "Building ML and GenAI systems that support warranty and quality decisions across Volvo Group.",
     projects: [
       {
         title: "Warranty/Service Contracts AI — Volvo Trucks",
@@ -59,7 +60,8 @@ export const experiences: Experience[] = [
     role: "Summer Intern",
     period: "June 2024 – September 2024",
     // TODO confirm: summary paraphrased from the bullets below.
-    summary: "Turned truck telemetry and GPS data into driver-behaviour insights for fuel and fleet efficiency.",
+    summary:
+      "Turned truck telemetry and GPS data into driver-behaviour insights for fuel and fleet efficiency.",
     bullets: [
       "Analysed real-world truck usage data, combining vehicle telemetry and GPS with variables such as terrain, load, temperature and location, to identify patterns in driver behaviour.",
       "Turned the findings into recommendations on driving patterns, aimed at improving fuel and fleet efficiency.",
@@ -72,7 +74,8 @@ export const experiences: Experience[] = [
     role: "Master Thesis Worker",
     period: "January 2024 – June 2024",
     // TODO confirm: summary paraphrased from the bullets below.
-    summary: "Built a GenAI agent tool that analyses truck ECU logs through natural language.",
+    summary:
+      "Built a GenAI agent tool that analyses truck ECU logs through natural language.",
     bullets: [
       "Built a GenAI-powered analysis tool for the Powertrain department to analyse logged vehicle data from truck ECUs stored in MF4 files, enabling users to run complex analyses via natural-language interaction rather than manual data processing.",
       "Built agent-based architectures on open-source LLMs (Code Llama and Mixtral 8x7B) to analyse industrial log data.",
@@ -87,7 +90,8 @@ export const experiences: Experience[] = [
     role: "Teaching Assistant — Autonomous Vehicular Systems",
     period: "October 2023 – January 2024",
     // TODO confirm: summary paraphrased from the bullets below.
-    summary: "Taught ROS for cooperative vehicular systems and built a teach-and-repeat algorithm for the Wifibot.",
+    summary:
+      "Taught ROS for cooperative vehicular systems and built a teach-and-repeat algorithm for the Wifibot.",
     bullets: [
       "Taught ROS for the Autonomous Cooperative Vehicular Systems course (DAT295).",
       "Developed a teach-and-repeat algorithm that lets the Wifibot autonomously follow a demonstrated trajectory.",
@@ -100,7 +104,8 @@ export const experiences: Experience[] = [
     role: "Project Intern — AI/Robotics Lab",
     period: "June 2023 – July 2023",
     // TODO confirm: summary paraphrased from the bullets below.
-    summary: "Built localisation and mapping for the TIAGO robot in office environments.",
+    summary:
+      "Built localisation and mapping for the TIAGO robot in office environments.",
     bullets: [
       "Developed a localisation and mapping system for the TIAGO robot to autonomously identify its location within office environments under Dr. Karinne Ramirez.",
       "Tested the system in simulation and on the real robot, fixing bugs along the way.",
@@ -113,7 +118,8 @@ export const experiences: Experience[] = [
     role: "Teaching Assistant — Robotics",
     period: "February 2023 – July 2023",
     // TODO confirm: summary paraphrased from the bullets below.
-    summary: "Guided bachelor students on autonomous robot architectures and implemented SLAM on the Wifibot.",
+    summary:
+      "Guided bachelor students on autonomous robot architectures and implemented SLAM on the Wifibot.",
     bullets: [
       "Guided 6 bachelor students in using ROS to design indoor autonomous robot architectures and motion planning algorithms.",
       "Implemented SLAM algorithms (TagSLAM, ORB-SLAM3, GMapping) on Wifibot with RGB camera and LiDAR for trajectory and map generation.",
@@ -127,7 +133,8 @@ export const experiences: Experience[] = [
     role: "Robotics Software Engineer",
     period: "September 2020 – June 2022",
     // TODO confirm: summary paraphrased from the bullets below.
-    summary: "Built SLAM and motion planning for autonomous mobile robots and ported the navigation stack to ROS 2.",
+    summary:
+      "Built SLAM and motion planning for autonomous mobile robots and ported the navigation stack to ROS 2.",
     bullets: [
       "Implemented SLAM and online motion planning algorithms (TEB, DWA) for autonomous mobile robots, interfacing with sonars, LiDAR, IMU, and wheel encoders.",
       "Ported navigation stack to ROS 2, integrating SLAM Toolbox and Nav2; built automation solutions with Docker and shell scripts.",

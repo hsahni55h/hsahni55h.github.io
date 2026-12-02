@@ -36,12 +36,18 @@ function Entry({ entry }: { entry: CvEntry }) {
             </>
           )}
           {entry.location && <> | {entry.location}</>}
+          {entry.status && <span className="cv-status"> · {entry.status}</span>}
         </span>
         {entry.period ? (
           <span className="cv-date">{entry.period}</span>
         ) : (
-          entry.status && (
-            <span className="cv-date cv-status">{entry.status}</span>
+          entry.link && (
+            <a href={entry.link.href} className="cv-date cv-link">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                {icons.github}
+              </svg>
+              {entry.link.label}
+            </a>
           )
         )}
       </div>
@@ -83,6 +89,7 @@ export default function CvDocument({
     >
       <header className="cv-header">
         <h1>{cv.name}</h1>
+        {cv.headline && <p className="cv-headline">{cv.headline}</p>}
         <p className="cv-contacts">
           {cv.contacts.map((c, i) => (
             <span key={c.kind}>

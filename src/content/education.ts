@@ -18,7 +18,7 @@ export const education: Education[] = [
     degree: "Master of Science",
     field: "Complex Adaptive Systems",
     period: "2022 – 2024",
-    location: "Gothenburg, Sweden",
+    location: "Sweden",
     courses: [
       "Artificial Neural Networks",
       "Advanced Machine Learning with Neural Networks",
@@ -36,10 +36,10 @@ export const education: Education[] = [
   },
   {
     id: "bachelor",
-    institution: "R.V. College of Engineering, Bangalore",
+    institution: "R.V. College of Engineering",
     degree: "Bachelor of Engineering",
     field: "Mechanical Engineering",
     period: "2016 – 2020",
-    location: "Bangalore, India",
+    location: "India",
   },
 ];
