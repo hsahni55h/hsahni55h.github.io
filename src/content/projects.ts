@@ -7,6 +7,12 @@ export interface Project {
   summary?: string;
   /** MSc course the project was done for (Chalmers). Omit for personal projects. */
   course?: string;
+  /** Short status badge, e.g. "In progress". Omit for finished projects. */
+  status?: string;
+  /** One-line hook shown in italics above the summary. */
+  tagline?: string;
+  /** Small muted note shown below the bullets in the pop-up. */
+  statusNote?: string;
   bullets: string[];
   github?: string;
   videos?: string[];
@@ -14,10 +20,52 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "genai-launchpad",
+    title: "GenAI Launchpad",
+    status: "In progress",
+    tagline:
+      "Most GenAI projects rebuild the same plumbing every time. This kit packages it once.",
+    summary:
+      "A forkable Python backend starter kit for building GenAI applications, built with production readiness as the goal. It packages agents, retrieval, memory, tracing and deployment tooling, so teams can skip the repeated setup work.",
+    techStack: [
+      "Python",
+      "Pydantic AI",
+      "FastAPI",
+      "PostgreSQL",
+      "Redis",
+      "MCP",
+      "OpenTelemetry",
+      "Arize Phoenix",
+      "Docker",
+    ],
+    bullets: [
+      "Building an open starter kit for GenAI backends, shaped by hands-on experience with GenAI systems. The aim is for anyone to fork it and move straight to their own use case, with production readiness as the target.",
+      "Designed a layered architecture (API → services → agents → storage) with dependency injection and per-environment configuration (dev, staging, prod). Secrets stay in environment variables.",
+      "Implemented multi-agent orchestration: an LLM router that picks a specialist agent, plus parallel fan-out to several agents, all with typed, structured outputs.",
+      "Built a RAG ingestion pipeline (chunking → embeddings → vector store) behind swappable interfaces, so the vector store and embedding provider can change without touching agent code.",
+      "Added conversation memory using Redis as a fast session cache and Postgres for durable history, with token-aware context windowing. This keeps application instances stateless so they can scale horizontally.",
+      "Integrated MCP in both directions: agents can use external MCP tools, and the app can expose itself as an MCP server.",
+      "Set up observability and deployment: OpenTelemetry tracing with Arize Phoenix, structured JSON logs with request IDs, and a multi-stage Docker image running as a non-root user under Gunicorn.",
+    ],
+    statusNote:
+      "Core architecture in place. Hardening in progress: evaluation, authentication and a production retrieval backend.",
+    github: "https://github.com/hsahni55h/GEN-AI-launchpad",
+  },
+  {
     id: "mcp-toolkit",
     title: "MCP Toolkit",
-    summary: "A plug-and-play Python package for building production AI agents on the Model Context Protocol, with one interface across OpenAI, Gemini, Claude and LangChain.", // TODO confirm: paraphrased from the bullets below
-    techStack: ["Python", "MCP", "OpenAI", "Gemini", "Claude", "LangChain", "Docker", "SSE"],
+    summary:
+      "A plug-and-play Python package for building production AI agents on the Model Context Protocol, with one interface across OpenAI, Gemini, Claude and LangChain.", // TODO confirm: paraphrased from the bullets below
+    techStack: [
+      "Python",
+      "MCP",
+      "OpenAI",
+      "Gemini",
+      "Claude",
+      "LangChain",
+      "Docker",
+      "SSE",
+    ],
     bullets: [
       "Built a Python package on the Model Context Protocol (MCP) providing pre-built, plug-and-play components for production-level AI agent applications — eliminating boilerplate setup.",
       "Implemented multi-LLM support with unified clients for OpenAI, Gemini, Claude, and LangChain, enabling provider swaps through a single consistent interface.",
@@ -29,8 +77,10 @@ export const projects: Project[] = [
   },
   {
     id: "robot-scheduling",
-    title: "Time-Constrained Scheduling and Collision-Free Control for A Fleet of Mobile Robots",
-    summary: "An automated pipeline that links a MILP task scheduler with MPC trajectory control, so a fleet of mobile robots meets its deadlines without collisions.", // TODO confirm: paraphrased from the bullets below
+    title:
+      "Time-Constrained Scheduling and Collision-Free Control for A Fleet of Mobile Robots",
+    summary:
+      "An automated pipeline that links a MILP task scheduler with MPC trajectory control, so a fleet of mobile robots meets its deadlines without collisions.", // TODO confirm: paraphrased from the bullets below
     course: "Design Project in Systems, Control and Mechatronics",
     techStack: ["Python", "Gurobi", "Z3", "MPC", "CasADi"],
     period: "Oct 2023 – Jan 2024",
@@ -44,7 +94,8 @@ export const projects: Project[] = [
   {
     id: "gans",
     title: "Image-to-Image Translations Using GANs",
-    summary: "Implemented and fine-tuned Pix2Pix and CycleGAN models to translate images between domains.", // TODO confirm: paraphrased from the bullets below
+    summary:
+      "Implemented and fine-tuned Pix2Pix and CycleGAN models to translate images between domains.", // TODO confirm: paraphrased from the bullets below
     course: "Advanced Machine Learning with Neural Networks",
     techStack: ["Python", "PyTorch", "Pix2Pix", "CycleGAN", "TensorFlow"],
     period: "Mar 2023 – May 2023",
@@ -57,7 +108,8 @@ export const projects: Project[] = [
   {
     id: "kiwi-cars",
     title: "Intelligent Navigation for Kiwi Cars",
-    summary: "Autonomous navigation for a Kiwi car: YOLOv5 cone detection, adaptive steering, and a battery-aware wandering behaviour.", // TODO confirm: paraphrased from the bullets below
+    summary:
+      "Autonomous navigation for a Kiwi car: YOLOv5 cone detection, adaptive steering, and a battery-aware wandering behaviour.", // TODO confirm: paraphrased from the bullets below
     course: "Autonomous Robots",
     techStack: ["Python", "C++", "OpenDLV", "YOLO", "OpenCV"],
     period: "Mar 2023 – May 2023",
@@ -71,7 +123,8 @@ export const projects: Project[] = [
   {
     id: "cooperative-path",
     title: "Cooperative Path Finding with Time-Delay Communication",
-    summary: "An agent-based model of how autonomous agents cooperate through delayed environmental signals, applied to drone search-and-rescue.", // TODO confirm: paraphrased from the bullets below
+    summary:
+      "An agent-based model of how autonomous agents cooperate through delayed environmental signals, applied to drone search-and-rescue.", // TODO confirm: paraphrased from the bullets below
     course: "Simulation of Complex Systems",
     techStack: ["NetLogo", "Agent-based Modeling", "Simulation"],
     period: "Nov 2022 – Dec 2022",
@@ -80,7 +133,11 @@ export const projects: Project[] = [
       "Aimed to create a foundational algorithm for cooperative path-finding in robotic swarms, addressing time-delayed communication complexities.",
       "Applied model insights to drone-based search-and-rescue missions, enhancing communication and cooperation for locating trapped victims.",
     ],
-    videos: ["/images/without-communication.mp4", "/images/with-communication.mp4"],
-    github: "https://github.com/hsahni55h/Cooperative-Path-Finding-with-Time-Delay-Communication",
+    videos: [
+      "/images/without-communication.mp4",
+      "/images/with-communication.mp4",
+    ],
+    github:
+      "https://github.com/hsahni55h/Cooperative-Path-Finding-with-Time-Delay-Communication",
   },
 ];
