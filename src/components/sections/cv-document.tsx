@@ -37,8 +37,15 @@ function Entry({ entry }: { entry: CvEntry }) {
           )}
           {entry.location && <> | {entry.location}</>}
         </span>
-        {entry.period && <span className="cv-date">{entry.period}</span>}
+        {entry.period ? (
+          <span className="cv-date">{entry.period}</span>
+        ) : (
+          entry.status && (
+            <span className="cv-date cv-status">{entry.status}</span>
+          )
+        )}
       </div>
+      {entry.description && <p className="cv-desc">{entry.description}</p>}
       {entry.bullets.length > 0 && (
         <ul>
           {entry.bullets.map((b) => (
@@ -49,6 +56,7 @@ function Entry({ entry }: { entry: CvEntry }) {
       {entry.groups?.map((g) => (
         <div key={g.title} className="cv-subgroup">
           <div className="cv-subgroup-title">{g.title}</div>
+          {g.description && <p className="cv-subgroup-desc">{g.description}</p>}
           {g.bullets.length > 0 && (
             <ul>
               {g.bullets.map((b) => (
@@ -62,10 +70,17 @@ function Entry({ entry }: { entry: CvEntry }) {
   );
 }
 
-export default function CvDocument({ fontClassName }: { fontClassName?: string }) {
+export default function CvDocument({
+  fontClassName,
+}: {
+  fontClassName?: string;
+}) {
   const cv = getCv();
   return (
-    <article className={`cv-paper ${fontClassName ?? ""}`} aria-label={`${cv.name} — CV`}>
+    <article
+      className={`cv-paper ${fontClassName ?? ""}`}
+      aria-label={`${cv.name} — CV`}
+    >
       <header className="cv-header">
         <h1>{cv.name}</h1>
         <p className="cv-contacts">
@@ -75,7 +90,10 @@ export default function CvDocument({ fontClassName }: { fontClassName?: string }
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 {icons[c.kind]}
               </svg>
-              <a href={c.href} className={c.kind === "web" ? "cv-strong" : undefined}>
+              <a
+                href={c.href}
+                className={c.kind === "web" ? "cv-strong" : undefined}
+              >
                 {c.label}
               </a>
             </span>
@@ -122,4 +140,3 @@ export default function CvDocument({ fontClassName }: { fontClassName?: string }
     </article>
   );
 }
-

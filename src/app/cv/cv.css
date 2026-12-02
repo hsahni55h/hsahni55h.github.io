@@ -23,7 +23,7 @@
     var(--font-cv), "Latin Modern Roman", "CMU Serif", Georgia,
     "Times New Roman", serif;
   font-size: 10pt;
-  line-height: 1.15;
+  line-height: 1.2;
   font-kerning: normal;
   text-rendering: optimizeLegibility;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
@@ -78,12 +78,12 @@
 }
 
 .cv-summary {
-  margin: 4pt 0 0;
+  margin: 6pt 0 0;
   hyphens: auto;
 }
 
 .cv-paper h2 {
-  margin: 3pt 0 2pt;
+  margin: 8pt 0 3pt;
   padding-bottom: 1pt;
   border-bottom: 0.6pt solid var(--cv-accent);
   color: var(--cv-accent);
@@ -128,10 +128,29 @@
   white-space: nowrap;
 }
 
+.cv-status {
+  font-style: italic;
+  color: #555;
+}
+
+.cv-subgroup {
+  margin-top: 4pt;
+}
+
 .cv-subgroup-title {
-  margin-top: 1pt;
   font-style: italic;
   font-weight: 700;
+  break-after: avoid;
+}
+
+.cv-desc,
+.cv-subgroup-desc {
+  margin: 1pt 0 0;
+  hyphens: auto;
+}
+
+.cv-entry + .cv-entry {
+  margin-top: 7pt;
 }
 
 .cv-paper ul {
@@ -143,6 +162,12 @@
 .cv-paper li {
   position: relative;
   hyphens: auto;
+  break-inside: avoid;
+}
+
+.cv-paper h2,
+.cv-entry-head {
+  break-after: avoid;
 }
 
 .cv-paper li::before {
@@ -151,9 +176,10 @@
   left: -0.8em;
 }
 
+/* Margins live on the page box so every printed page gets them, not just the first. */
 @page {
   size: letter;
-  margin: 0;
+  margin: 0.35in 0.5in 0.3in;
 }
 
 @media print {
@@ -205,6 +231,8 @@
   }
 
   .cv-paper {
+    width: auto;
+    padding: 0;
     box-shadow: none;
     border-radius: 0;
     min-height: 0;

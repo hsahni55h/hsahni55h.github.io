@@ -3,7 +3,7 @@
 
 // CV selection. Everything is pulled from the other content files, so the
 // portfolio stays the single source of truth. Edit this file to choose what
-// goes on the one-page CV (/cv and the generated PDF).
+// goes on the CV (/cv and the generated PDF).
 //
 // Bullets are picked by their 0-based index in the source file. Omit
 // `bullets` to include all of them, or pass [] to show the heading only.
@@ -32,6 +32,8 @@ interface CvSkillSelection {
 interface CvProjectSelection {
   /** `id` from projects.ts. */
   id: string;
+  /** Show the project's `summary` as a short lead paragraph. */
+  description?: boolean;
   bullets?: number[];
 }
 
@@ -117,20 +119,15 @@ export const cvConfig = {
     {
       id: "volvo-data-scientist",
       projects: [
-        { index: 0, description: true, bullets: [0, 1] },
-        { index: 1, bullets: [0] },
+        { index: 0, description: true },
+        { index: 1, description: true },
       ],
     },
-    { id: "volvo-summer-intern" },
-    { id: "volvo-master-thesis", bullets: [0] },
-    { id: "chalmers-ta-avs", bullets: [] },
-    { id: "chalmers-project-intern", bullets: [] },
-    { id: "chalmers-ta-robotics", bullets: [1] },
-    { id: "jetbrain-robotics", bullets: [0, 1] },
+    { id: "jetbrain-robotics" },
   ] as CvExperienceSelection[],
   projects: [
-    { id: "mcp-toolkit", bullets: [0] },
-    { id: "robot-scheduling", bullets: [0] },
+    { id: "genai-launchpad", description: true, bullets: [2, 3, 4, 6] },
+    { id: "mcp-toolkit", bullets: [0, 1, 3] },
   ] as CvProjectSelection[],
   /** Institutions from education.ts, in this order. */
   education: [
@@ -174,8 +171,11 @@ export interface CvEntry {
   role?: string;
   location?: string;
   period: string;
+  /** e.g. "In progress", shown muted where the date would be. */
+  status?: string;
+  description?: string;
   bullets: string[];
-  groups?: { title: string; bullets: string[] }[];
+  groups?: { title: string; description?: string; bullets: string[] }[];
 }
 
 export function getCv() {
@@ -185,11 +185,11 @@ export function getCv() {
     const groups = sel.projects?.flatMap((p) => {
       const proj = e.projects?.[p.index];
       if (!proj) return [];
-      const lead = p.description && proj.description ? [proj.description] : [];
       return [
         {
           title: proj.title,
-          bullets: [...lead, ...pick(proj.bullets, p.bullets)],
+          description: p.description ? proj.description : undefined,
+          bullets: pick(proj.bullets, p.bullets),
         },
       ];
     });
@@ -212,6 +212,8 @@ export function getCv() {
           {
             title: p.title,
             period: shortPeriod(p.period),
+            status: p.status,
+            description: sel.description ? p.summary : undefined,
             bullets: pick(p.bullets, sel.bullets),
           },
         ]
