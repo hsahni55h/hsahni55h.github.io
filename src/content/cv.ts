@@ -124,7 +124,7 @@ export const cvConfig = {
           index: 0,
           description: true,
           cvDescription:
-            "A claim evaluation platform combining rules, ML models and GenAI agents across the warranty process. Used by global and market warranty managers; live for Volvo Trucks and Renault Trucks, expanding across Volvo Group.",
+            "A claim evaluation platform combining ML models and GenAI agents across the warranty process. Used by global and market warranty managers; live for Volvo Trucks and Renault Trucks, expanding across Volvo Group.",
         },
         { index: 1, description: true },
       ],

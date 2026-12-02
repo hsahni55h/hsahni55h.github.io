@@ -32,7 +32,7 @@ export const experiences: Experience[] = [
       {
         title: "Warranty/Service Contracts AI — Volvo Trucks",
         description:
-          "A claim evaluation platform combining rule-based checks, ML models and GenAI agents to support the warranty process end to end. Used by global and market warranty managers, live for Volvo Trucks and Renault Trucks, and being extended across Volvo Group.",
+          "A claim evaluation platform combining ML models and GenAI agents to support the warranty process end to end. Used by global and market warranty managers, live for Volvo Trucks and Renault Trucks, and being extended across Volvo Group.",
         bullets: [
           "Building feature engineering, model training and registration pipelines in Azure Databricks with PySpark, SQL, Unity Catalog and MLflow, including precomputed features for low-latency inference.",
           "Developing resilient real-time and batch processing on Azure Functions and Service Bus, with queue-driven workflows and retries.",
@@ -47,7 +47,7 @@ export const experiences: Experience[] = [
           "An end-to-end defect detection system combining predictive modelling with GenAI root cause analysis to catch failures early and enable proactive action. Owned the data science, GenAI and backend development through to a working MVP.",
         bullets: [
           "Built and deployed a Weibull analysis tool with a single configurable interface, replacing a manual multi-step process and cutting analysis time from 20–30 minutes to 1–2 minutes.",
-          "Built a series of data science and GenAI prototypes for the business to test as their needs evolved, then turned the selected prototype into a working MVP, including APIs and a frontend.",
+          "Iterated on data science and GenAI prototypes with the business as their needs evolved, then delivered a working MVP with APIs and a frontend.",
           "Worked with senior management, quality case managers, quality champions and consultants to turn requirements into data-driven solutions, iterating on their feedback.",
         ],
       },
