@@ -18,6 +18,8 @@ interface CvExperienceSelection {
   /** `id` from experience.ts. */
   id: string;
   bullets?: number[];
+  /** CV-only wording that replaces the selected bullets (the site keeps its own). */
+  cvBullets?: string[];
   /** Sub-projects (e.g. Warranty AI, DDE), by index in the role's `projects`. */
   projects?: { index: number; description?: boolean; bullets?: number[] }[];
 }
@@ -35,6 +37,10 @@ interface CvProjectSelection {
   /** Show the project's `summary` as a short lead paragraph. */
   description?: boolean;
   bullets?: number[];
+  /** CV-only lead paragraph, used instead of the project's `summary`. */
+  cvSummary?: string;
+  /** CV-only wording that replaces the selected bullets (the site keeps its own). */
+  cvBullets?: string[];
 }
 
 export const cvConfig = {
@@ -125,11 +131,37 @@ export const cvConfig = {
         { index: 1, description: true },
       ],
     },
-    { id: "jetbrain-robotics" },
+    {
+      id: "jetbrain-robotics",
+      cvBullets: [
+        "Implemented SLAM and motion planning (TEB, DWA) for mobile robots with LiDAR, IMU, sonar and wheel encoders.",
+        "Ported the navigation stack to ROS 2 with SLAM Toolbox and Nav2, automated with Docker and shell scripts.",
+        "Tested in AWS RoboMaker and Gazebo simulation (custom URDF sensor models) before deploying to real robots.",
+      ],
+    },
   ] as CvExperienceSelection[],
   projects: [
-    { id: "genai-launchpad", description: true, bullets: [2, 3, 4, 6] },
-    { id: "mcp-toolkit", bullets: [0, 1, 3] },
+    {
+      id: "genai-launchpad",
+      description: true,
+      cvSummary:
+        "A forkable Python starter kit for production-ready GenAI backends, so teams stop rebuilding the same plumbing.",
+      cvBullets: [
+        "Multi-agent orchestration with Pydantic AI: an LLM router plus parallel fan-out, with typed, structured outputs.",
+        "RAG ingestion behind swappable interfaces; Redis and PostgreSQL memory keep application instances stateless.",
+        "MCP in both directions, OpenTelemetry tracing with Arize Phoenix, and a non-root multi-stage Docker image.",
+      ],
+    },
+    {
+      id: "mcp-toolkit",
+      description: true,
+      cvSummary:
+        "A plug-and-play Python package for building MCP-based AI agents without the usual boilerplate.",
+      cvBullets: [
+        "Unified clients for OpenAI, Gemini, Claude and LangChain, so providers swap through one interface.",
+        "Automated server lifecycle, tool discovery and the tool-calling loop; one agent connects to multiple MCP servers.",
+      ],
+    },
   ] as CvProjectSelection[],
   /** Institutions from education.ts, in this order. */
   education: [
@@ -203,7 +235,7 @@ export function getCv() {
         role: e.role,
         location: e.location,
         period: shortPeriod(e.period),
-        bullets: pick(e.bullets, sel.bullets),
+        bullets: sel.cvBullets ?? pick(e.bullets, sel.bullets),
         groups,
       },
     ];
@@ -217,11 +249,11 @@ export function getCv() {
             title: p.title,
             period: shortPeriod(p.period),
             status: p.status,
-            link: p.github
-              ? { href: p.github, label: "GitHub" }
+            link: p.github ? { href: p.github, label: "GitHub" } : undefined,
+            description: sel.description
+              ? (sel.cvSummary ?? p.summary)
               : undefined,
-            description: sel.description ? p.summary : undefined,
-            bullets: pick(p.bullets, sel.bullets),
+            bullets: sel.cvBullets ?? pick(p.bullets, sel.bullets),
           },
         ]
       : [];
