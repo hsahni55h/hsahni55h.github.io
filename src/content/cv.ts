@@ -218,7 +218,7 @@ export function getCv() {
             period: shortPeriod(p.period),
             status: p.status,
             link: p.github
-              ? { href: p.github, label: hostOf(p.github) }
+              ? { href: p.github, label: "GitHub" }
               : undefined,
             description: sel.description ? p.summary : undefined,
             bullets: pick(p.bullets, sel.bullets),

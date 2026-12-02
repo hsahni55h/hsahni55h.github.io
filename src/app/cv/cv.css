@@ -91,14 +91,14 @@
 }
 
 .cv-paper h2 {
-  margin: 8pt 0 3pt;
-  padding-bottom: 1pt;
-  border-bottom: 0.6pt solid var(--cv-accent);
+  margin: 9pt 0 3pt;
+  padding-bottom: 1.5pt;
+  border-bottom: 0.8pt solid var(--cv-accent);
   color: var(--cv-accent);
-  font-size: 10pt;
+  font-size: 12pt;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: normal;
+  letter-spacing: 0.05em;
   line-height: 1.15;
 }
 
@@ -124,6 +124,7 @@
 }
 
 .cv-entry-head {
+  font-size: 10.5pt;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -132,6 +133,7 @@
 }
 
 .cv-date {
+  font-size: 10pt;
   flex-shrink: 0;
   white-space: nowrap;
 }
@@ -160,7 +162,8 @@
 
 .cv-subgroup-title {
   font-style: italic;
-  font-weight: 700;
+  font-weight: 400;
+  color: #333;
   break-after: avoid;
 }
 
