@@ -54,7 +54,7 @@ export const cvConfig = {
     { id: "languages" },
     {
       id: "genai",
-      label: "GenAI & Agents",
+      label: "GenAI",
       items: [
         "LangChain",
         "LangGraph",
