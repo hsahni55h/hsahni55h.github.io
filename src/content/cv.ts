@@ -143,7 +143,6 @@ export const cvConfig = {
   projects: [
     {
       id: "genai-launchpad",
-      cvTagline: "Production-ready GenAI backend starter kit",
       description: true,
       cvSummary:
         "A forkable Python starter kit for production-ready GenAI backends, so teams stop rebuilding the same plumbing.",
@@ -155,7 +154,6 @@ export const cvConfig = {
     },
     {
       id: "mcp-toolkit",
-      cvTagline: "MCP agent toolkit for Python",
       description: true,
       cvSummary:
         "A plug-and-play Python package for building MCP-based AI agents without the usual boilerplate.",
