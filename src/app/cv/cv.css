@@ -135,6 +135,19 @@
   white-space: nowrap;
 }
 
+/* The CV serif ships only 400/700; a hairline stroke gives roles, dates and
+   locations a medium weight so they read clearly without competing with names. */
+.cv-role,
+.cv-loc,
+.cv-date {
+  color: var(--cv-ink);
+  -webkit-text-stroke: 0.3px currentColor;
+}
+
+.cv-links {
+  -webkit-text-stroke: 0;
+}
+
 .cv-status {
   font-style: italic;
   color: #333;

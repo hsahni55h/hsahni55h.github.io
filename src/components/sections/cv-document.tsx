@@ -35,10 +35,15 @@ function Entry({ entry }: { entry: CvEntry }) {
           )}
           {entry.role && (
             <>
-              , <i>{entry.role}</i>
+              , <i className="cv-role">{entry.role}</i>
             </>
           )}
-          {entry.location && <> | {entry.location}</>}
+          {entry.location && (
+            <>
+              {" "}
+              | <span className="cv-loc">{entry.location}</span>
+            </>
+          )}
           {entry.status && <span className="cv-status"> · {entry.status}</span>}
         </span>
         {entry.period ? (
@@ -119,20 +124,6 @@ export default function CvDocument({
       {cv.summary && <p className="cv-summary">{cv.summary}</p>}
 
       <section>
-        <h2>Skills</h2>
-        <table className="cv-skills">
-          <tbody>
-            {cv.skillRows.map((r) => (
-              <tr key={r.label}>
-                <th scope="row">{r.label}</th>
-                <td>{r.value}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
-
-      <section>
         <h2>Professional Experience</h2>
         {cv.experience.map((e) => (
           <Entry key={`${e.title}-${e.role}`} entry={e} />
@@ -144,6 +135,20 @@ export default function CvDocument({
         {cv.projects.map((p) => (
           <Entry key={p.title} entry={p} />
         ))}
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <table className="cv-skills">
+          <tbody>
+            {cv.skillRows.map((r) => (
+              <tr key={r.label}>
+                <th scope="row">{r.label}</th>
+                <td>{r.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
 
       <section>
