@@ -12,7 +12,8 @@
 }
 
 .cv-paper {
-  --cv-accent: rgb(66, 110, 190);
+  --cv-link: #1a4b9c;
+  --cv-ink: #111;
   box-sizing: border-box;
   width: 8.5in;
   min-height: 11in;
@@ -54,13 +55,13 @@
   margin: 2pt 0 0;
   font-size: 10.5pt;
   font-weight: 700;
-  color: var(--cv-accent);
+  color: var(--cv-ink);
   letter-spacing: 0.02em;
 }
 
 .cv-contacts {
   margin: 3pt 0 0;
-  font-size: 9pt;
+  font-size: 9.5pt;
 }
 
 .cv-contacts svg {
@@ -73,16 +74,12 @@
 }
 
 .cv-contacts a {
-  color: var(--cv-accent);
-}
-
-.cv-contacts .cv-strong {
-  font-weight: 700;
+  color: var(--cv-link);
 }
 
 .cv-sep {
   margin: 0 0.6em;
-  color: #808080;
+  color: #444;
 }
 
 .cv-summary {
@@ -93,8 +90,8 @@
 .cv-paper h2 {
   margin: 9pt 0 3pt;
   padding-bottom: 1.5pt;
-  border-bottom: 0.8pt solid var(--cv-accent);
-  color: var(--cv-accent);
+  border-bottom: 0.8pt solid var(--cv-ink);
+  color: var(--cv-ink);
   font-size: 12pt;
   font-weight: 700;
   text-transform: uppercase;
@@ -140,15 +137,15 @@
 
 .cv-status {
   font-style: italic;
-  color: #555;
+  color: #333;
 }
 
 .cv-paper a.cv-link {
-  color: var(--cv-accent);
+  color: var(--cv-link);
 }
 
 .cv-tagline {
-  color: #333;
+  color: #222;
 }
 
 .cv-links {

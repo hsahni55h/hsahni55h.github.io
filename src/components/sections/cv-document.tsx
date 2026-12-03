@@ -110,12 +110,7 @@ export default function CvDocument({
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 {icons[c.kind]}
               </svg>
-              <a
-                href={c.href}
-                className={c.kind === "web" ? "cv-strong" : undefined}
-              >
-                {c.label}
-              </a>
+              <a href={c.href}>{c.label}</a>
             </span>
           ))}
         </p>
