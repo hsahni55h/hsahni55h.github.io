@@ -12,7 +12,7 @@
 }
 
 .cv-paper {
-  --cv-link: #1a4b9c;
+  --cv-link: #0b3a8c;
   --cv-ink: #111;
   box-sizing: border-box;
   width: 8.5in;
@@ -144,8 +144,9 @@
   -webkit-text-stroke: 0.3px currentColor;
 }
 
-.cv-links {
-  -webkit-text-stroke: 0;
+.cv-contacts a,
+.cv-paper a.cv-link {
+  -webkit-text-stroke: 0.35px currentColor;
 }
 
 .cv-status {
