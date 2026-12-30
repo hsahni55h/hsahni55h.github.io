@@ -97,7 +97,14 @@ export function NeuralBackground() {
     const sparkCount = isSmall ? SPARK_COUNT_SMALL : SPARK_COUNT;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    // Without WebGL (disabled, blocklisted GPU, some headless browsers) skip the
+    // background instead of letting the error take down the whole page.
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    } catch {
+      return;
+    }
     const pixelRatio = Math.min(window.devicePixelRatio, isSmall ? 1.5 : 2);
     renderer.setPixelRatio(pixelRatio);
     renderer.setSize(window.innerWidth, window.innerHeight);
