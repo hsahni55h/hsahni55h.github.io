@@ -138,7 +138,15 @@ export const cvConfig = {
             "Setting up logging, monitoring and tracing for audit-ready data flows and faster troubleshooting in production.",
           ],
         },
-        { index: 1, description: true },
+        {
+          index: 1,
+          description: true,
+          cvBullets: [
+            "Built and deployed a Weibull analysis tool with a single configurable interface, replacing a manual multi-step process and cutting analysis time from 20–30 minutes to 1–2 minutes.",
+            "Iterated on data science and GenAI prototypes as business needs evolved, then delivered a working MVP.",
+            "Worked with senior management, quality case managers, quality champions and consultants to turn requirements into data-driven solutions, iterating on their feedback.",
+          ],
+        },
       ],
     },
     {
