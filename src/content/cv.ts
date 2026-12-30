@@ -61,7 +61,7 @@ export const cvConfig = {
   headline: "AI Engineer · ML Engineer · Data Scientist",
   // Lead paragraph under the contact line. Left empty (hidden) for now; add text to show it.
   summary:
-    "AI Engineer with 4+ years of experience building and deploying GenAI, agentic and predictive ML solutions end to end, from system architecture to production and lifecycle operations. Skilled in machine learning, statistical modelling, LLMs and multi-agent systems, with a focus on solutions that adapt as business needs evolve. Always learning and keen to apply new AI developments to create real impact.",
+    "AI Engineer with 4+ years of experience building and deploying GenAI, agentic and predictive ML solutions end to end, from system architecture to production and lifecycle operations. Skilled in machine learning, statistical modelling, LLMs and multi-agent systems, with a focus on solutions that adapt as business needs evolve. Always learning and keen to apply the latest AI developments to create real impact for the business and the people who use its products.",
   /**
    * Skill rows, one per category from skills.ts, in this order. `items` picks a
    * subset (names must match skills.ts); omit it to list every item.
