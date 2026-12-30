@@ -27,6 +27,8 @@ interface CvExperienceSelection {
     /** CV-only description, used instead of the project's own. */
     cvDescription?: string;
     bullets?: number[];
+    /** CV-only wording that replaces the selected bullets (the site keeps its own). */
+    cvBullets?: string[];
   }[];
 }
 
@@ -58,7 +60,8 @@ export const cvConfig = {
   /** Target roles, shown under the name. */
   headline: "AI Engineer · ML Engineer · Data Scientist",
   // Lead paragraph under the contact line. Left empty (hidden) for now; add text to show it.
-  summary: "",
+  summary:
+    "AI Engineer with 4+ years of experience building and deploying GenAI, agentic and predictive ML solutions end to end, from system architecture to production and lifecycle operations. Skilled in machine learning, statistical modelling, LLMs and multi-agent systems. Always learning and applying the latest AI methods and tools to deliver real impact for users.",
   /**
    * Skill rows, one per category from skills.ts, in this order. `items` picks a
    * subset (names must match skills.ts); omit it to list every item.
@@ -127,8 +130,23 @@ export const cvConfig = {
           description: true,
           cvDescription:
             "A claim evaluation platform combining ML models and GenAI agents across the warranty process. Used by global and market warranty managers; live for Volvo Trucks and Renault Trucks, expanding across Volvo Group.",
+          cvBullets: [
+            "Building feature engineering, model training and registration pipelines in Azure Databricks with PySpark, SQL, Unity Catalog and MLflow, including precomputed features for low-latency inference.",
+            "Developing resilient real-time and batch processing on Azure Functions and Service Bus, with queue-driven workflows.",
+            "Owning deployments across dev, QA and prod: CI/CD, configuration-driven releases, and environment/DB alignment.",
+            "Connecting AI services to enterprise and on-prem claim-handling systems.",
+            "Setting up logging, monitoring and tracing for audit-ready data flows and faster troubleshooting in production.",
+          ],
         },
-        { index: 1, description: true },
+        {
+          index: 1,
+          description: true,
+          cvBullets: [
+            "Built and deployed a Weibull analysis tool with a single configurable interface, replacing a manual multi-step process and cutting analysis time from 20–30 minutes to 1–2 minutes.",
+            "Iterated on data science and GenAI prototypes as business needs evolved, then delivered a working MVP.",
+            "Worked with senior management, quality case managers, quality champions and consultants to turn requirements into data-driven solutions, iterating on their feedback.",
+          ],
+        },
       ],
     },
     {
@@ -233,7 +251,7 @@ export function getCv() {
           description: p.description
             ? (p.cvDescription ?? proj.description)
             : undefined,
-          bullets: pick(proj.bullets, p.bullets),
+          bullets: p.cvBullets ?? pick(proj.bullets, p.bullets),
         },
       ];
     });
