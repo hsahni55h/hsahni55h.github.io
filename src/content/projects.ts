@@ -37,18 +37,20 @@ export const projects: Project[] = [
       "OpenTelemetry",
       "Arize Phoenix",
       "Docker",
+      "GitHub Actions",
     ],
     bullets: [
       "Shaped by hands-on experience building GenAI systems, so anyone can fork it and move straight to their own use case.",
-      "Designed a layered architecture (API → services → agents → storage) with dependency injection and per-environment configuration (dev, staging, prod).",
+      "Designed a layered architecture (API → services → agents → storage) with dependency injection and per-environment configuration (dev, prod).",
+      "Provider-neutral: works with OpenAI, Anthropic, Google, AWS Bedrock, Azure or any OpenAI-compatible model, switched with one setting.",
       "Implemented multi-agent orchestration with Pydantic AI: an LLM router that picks a specialist agent, plus parallel fan-out to several agents, all with typed, structured outputs.",
       "Built a RAG ingestion pipeline (chunking → embeddings → vector store) behind swappable interfaces, so the vector store and embedding provider can change without touching agent code.",
       "Added conversation memory using Redis as a fast session cache and PostgreSQL for durable history, with token-aware context windowing. This keeps application instances stateless so they can scale horizontally.",
       "Integrated MCP in both directions: agents can use external MCP tools, and the app can expose itself as an MCP server.",
       "Set up observability and deployment: OpenTelemetry tracing with Arize Phoenix, structured JSON logs with request IDs, and a multi-stage Docker image running as a non-root user under Gunicorn.",
+      "Built for reliability and quality: timeouts, retries with backoff, cache fallbacks, API-key authentication, secrets kept out of logs, and strict type checks, linting and tests in CI on every change.",
     ],
-    statusNote:
-      "Core architecture in place. Hardening in progress: evaluation, authentication and a production retrieval backend.",
+    statusNote: "v0.1.0 released. Actively developed.",
     github: "https://github.com/hsahni55h/GEN-AI-launchpad",
   },
   {
